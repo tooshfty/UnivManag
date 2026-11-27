@@ -3,44 +3,27 @@
 #include <random>
 
 
-Student::Student(const std::string& n, const std::list<std::string>& c) {
-    fullName = n;
-    studentID = genID();
-    courses = c;
+Student::Student(int idNum, const std::string& name) {
+    fullName = name;
+    studentID = idNum;
+    courses = std::list <std::string>();
+  
 }
 
-int Student::genID() {
+void Student::displayInfo() const {
 
-    std::random_device rd;
 
-    // 2. Seed the Mersenne Twister engine
-    std::mt19937 gen(rd());
+    std::cout << "Name: " << fullName << std::endl;
+    std::cout << "ID: " << studentID << std::endl;
+    const auto& getCourses();
 
-    // 3. Define the range (inclusive)
-    std::uniform_int_distribution<int> dist(1, 2000);
+}
 
-    // 4. Generate numbers
-   
-    int newID = dist(gen);
-	bool isUnique = false;
 
-    // probably replace with for each
-	for (int i = 0; i < stuIDS.size(); ++i) {
-		if (stuIDS[i] == newID) {
-			isUnique = false;
-			break; // Exit the loop if a duplicate is found, we already know it's not unique
-		}
-	}
-
-    if (isUnique) {
-		stuIDS.push_back(newID);
-		return newID;
-	}
-	else {
-		// If not unique, recursively call genID() to generate a new ID
-		return genID();
-
+void Student::getCourses() {
+    for (const auto& course : courses) {
+        std::cout << course << " ";
     }
-    
-    return 0;
+
 }
+
