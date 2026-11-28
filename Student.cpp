@@ -49,12 +49,14 @@ int Student::getGPA()const {
 }
 
 void Student::displayInfo() const {
+    std::cout << "..................................\n";
     std::cout << "Name: " << fullName << std::endl;
     std::cout << "ID: " << studentID << std::endl;
     std::cout << "Year: " << yearToString(year) << std::endl;
     std::cout << "Academic Standing: "<< standingToString(stuStanding) << std::endl;
     std::cout << "GPA: " << getGPA() << std::endl;
     displayCourses();
+    std::cout << "..................................\n";
     
 }
 

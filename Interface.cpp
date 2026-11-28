@@ -30,7 +30,7 @@ void Interface::runMenu() {
 	//also not currently handling space separated strings
 	while (run) {
 
-		std::cout << "Please select an option: ";
+		std::cout << "\nPlease select an option: ";
 
 		int input;
 		std::string line;

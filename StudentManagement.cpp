@@ -66,10 +66,19 @@ const std::map<int, Student>& StudentManagement::getStudentMap() const {
 }
 
 void StudentManagement::displayStudents(const std::map<int, Student>& stuMap) {
+	std::cout << "..................................\n";
+	// ternary more elegant for basic if else
+	std::cout << ((stuMap.empty()) ? 
+		"......No students to display......\n..................................\n" :
+		".......Displaying Students........\n");
+
+
 	for (const auto& [id, Student] : stuMap) {
 		Student.displayInfo();
-		std::cout << "\n";
+		//std::cout << "..................................\n";
 	}
+	std::cout << "...............end................\n";
+	std::cout << "..................................\n";
 }
 
 void StudentManagement::getStudent(int stuID) {
@@ -77,8 +86,9 @@ void StudentManagement::getStudent(int stuID) {
 	auto it = studentMap.find(stuID);
 
 	if (it != studentMap.end()) {
-		std::cout << "\nFound student.\n";
+		std::cout << "\n----------Student found.----------\n";
 		it->second.displayInfo();
+		std::cout << "\n--------------end-----------------\n";
 	}
 	else {
 		std::cout << "Student with ID: "<< stuID << " not found.\n";
@@ -89,6 +99,7 @@ void StudentManagement::getStudent(int stuID) {
 
 	void StudentManagement::displayHints() {
 
+		std::cout << "\n[Commands]\n";
 		std::cout << "(Enter '-3' to quit)\n";
 		std::cout << "(Enter '1' to add)\n";
 		std::cout << "(Enter '2' to display students)\n";
