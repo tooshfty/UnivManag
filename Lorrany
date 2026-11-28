@@ -1,5 +1,62 @@
 does the rr roll in your name??
 No lol, the double R sounds like an H
+woah, thanks for clarifying! LOL
 
 i will put some things here we can work on
 okok
+How the program runs
+main() calls runMenu() in Interface.cpp. The menu creates a
+StudentManagement object for the Junior admin. From there, you can add
+students, list them, or look up one student by ID.
+
+What the classes do
+- Student stores a student's numeric ID(int), full name(one string), StudentYear(enum[freshman, sophomore, etc.]), and
+  list of enrolled courses (empty at first). It also tracks GPA(double),
+  attendance(int tardy, int absent), and AcademicStanding(enum), which starts as Not evaluated.
+- StudentManagement stores students in a std::map<int, Student>.
+  The ID is the key used for lookups. It uses StudentGroup to represent
+  the admin's group and a counter to assign IDs to new students.
+  StudentYear belongs to the student. StudentGroup describes the admin.
+
+Lorrany's checklist 
+[ ] Skim the Student constructor in Student.h. The three fields we need
+    for each sample student are ID(int), full name(string), and year(enum). You can leave GPA,
+    attendance, academic standing, and courses out of this file for now. We can just add extra columns later
+
+[ ] In Excel or Google Sheets, put id, name, and year in the first three
+    cells of row 1. Add 60 fake students, one per row, 15 per year.
+    Use these IDs and spell the years exactly as shown:
+      Freshman    10001-10015
+      Sophomore   20002-20016
+      Junior      30003-30017
+      Senior      40004-40018
+    Use each ID once. Use full names with spaces and keep commas out
+    of names.
+
+[ ] Export the sheet as a comma-separated CSV named students.csv.
+    In Excel, use Save As and choose CSV. In Google Sheets, use File >
+    Download > Comma-separated values (.csv). A plain text editor
+    works too if you type the commas yourself.
+
+[ ] Open students.csv in a text editor and check that it has one header
+    and 60 student rows. The first two lines should look like this:
+
+      id,name,year
+      10001,David Davidson,Freshman
+
+[ ] Feel free to upload it to the repo, if you feel up to it it would be SUPER helpful to do the same thing 
+  with a list of courses. The courses should follow a similar organization, for now all we would need are 
+  course codes(int), course title(string), instructor title(string), and i think thats fine for now.
+
+[ ] Im not sure how long it will take you to get those guys above, but if you have time and or want to do more 
+  I would also appreciate some help with file input output for reading these guys and eventually adding them to
+  a list/map in the program
+  -its been a while since ive done that file input output stuff, but i think it looks something like a file reader
+  object traversing a for loop or using an iterator to scan line-by-line and use those read values to construct
+  a student or course object for example. 
+  -that way, when the program runs it can automatically fill lists with existing students without having to
+  manually fill the list every time
+
+thanks lorrany!
+
+
