@@ -1,0 +1,55 @@
+STUDENT
+	-maybe just add grade/year enum to help make sorting students easier
+	-ended up adding StudentYear and AcademicStanding 
+
+
+
+
+
+STUDENTMANAGEMENT
+	-assume this is for a highschool, only 4 years of students
+	
+	-assume only 4 admin, one for each year and only handle students in their cohort.
+
+	-use enums to differentiate which year a student is, which year an admin is responsible for
+	
+	-1 MASTER admin has a different enum, automatically generated when the program runs
+
+	-master would call new functions to parse a text page or another file for existing students
+	
+	-master contains either one big set of all students or 4 separate sets of students by year
+
+	-when a new admin is created, user is prompted for basic info(login, password, year)
+	
+	-based on the year enum at account creation, the set of students/ID's is automatically copied to their set
+	
+	-any new additions in terms of students will just be added on top of this copied list
+	
+	-new additions would also increment the appropriate ID count for new students, save to text file for future logging
+	
+	-also use text files to save admin info so user can simply log in every time instead of creating a new account
+
+
+
+
+
+
+COURSE 
+	-probably similar to student/studentmanagement functionality
+	-probably also make a separate dedicated text file(or multiple) to handle existing classes/rosters
+	-courses can have data types like string(Title), string(instructor name), string/int(course code), list(students)
+	-additional variables like roster sizes, waitlists, etc (instructions require some of these but this functionality can probably be saved for later)
+	-maybe enum for courses like AcademicStanding requirements or something 
+
+
+COURSEMANAGEMENT
+	-handle the majority of enrollment operations and administrative tools
+	-now we get into a design decision: do we make a larger Admin class that is made up of studentmanagement AND courseManagement
+
+
+
+
+UI/INTERFACE
+	- biggest changes should be a more elegant but still simple interface/menu system outside of main
+	- adding read/write functionality for text file handling
+	-

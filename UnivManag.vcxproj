@@ -147,6 +147,10 @@
     <ClInclude Include="Student.h" />
     <ClInclude Include="StudentManagement.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="ideas.txt" />
+    <Text Include="Issues.txt" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
