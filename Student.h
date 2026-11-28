@@ -42,7 +42,7 @@ public:
     void displayCourses()const;
 
     //gpa getter
-    int getGPA() const;
+    double getGPA() const;
 
     //academic standing getter/helper
     AcademicStanding getAcademicStanding();
@@ -58,8 +58,8 @@ public:
     //constants variables
     static constexpr int MAXTARDY = 15;
     static constexpr int MAXABSENT = 10;
-    static constexpr int MINGPA = 1.5;
-    static constexpr int MAXGPA = 4;
+    static constexpr double MINGPA = 1.5;
+    static constexpr double MAXGPA = 4;
     static constexpr int MINCOURSES = 3;
     static constexpr int MAXCOURSES = 5;
 

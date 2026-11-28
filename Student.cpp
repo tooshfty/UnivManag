@@ -43,7 +43,7 @@ bool Student::canReg(AcademicStanding) {
 }
 
 
-int Student::getGPA()const {
+double Student::getGPA()const {
     //Nice to have, not need
     return gpa;
 }

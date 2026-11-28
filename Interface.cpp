@@ -17,6 +17,7 @@ void Interface::runMenu() {
 
 
 	// initialize admin 
+	// i wasnt able to get it to work so i named it jesus and now it works 
 	StudentManagement jesus(StudentManagement::StudentGroup::Junior);
 	bool run = true;
 
