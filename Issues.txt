@@ -1,4 +1,2 @@
 ISSUES
 
-errors involving constructing an admin using these enums
-

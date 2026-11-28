@@ -4,51 +4,33 @@
 #include <algorithm>
 #include <list>
 #include <algorithm>
-#include <IOstream>
 #include <string>
 
 
 // Student class definition
 
 
-enum StudentYear {
-    Freshman,   // 0
-    Sophomore, // 1
-    Junior,   // 2
-    Senior   // 3
-};
-
 
 class Student {
 
-
+public:
     
-    //Unneccesary for construction but useful for other operations
-    enum class AcademicStanding {
-        HonorRoll,   // 0
-        Unrestricted, // 1
-        Probation,   // 2
-        Suspended   // 3
+    enum StudentYear {
+        Freshman,   // 0
+        Sophomore, // 1
+        Junior,   // 2
+        Senior   // 3
     };
 
-private:
 
-    //essentials for construction
-    std::string fullName;
-    int studentID;
-    std::list<std::string> courses;
-    StudentYear year;
-    
-
-    //additional variables/trackers
-    double gpa;
-    int numTardy;
-    int numAbsent;
-    AcademicStanding stuStanding;
-
-
-
-public:
+    //Unneccesary for construction but useful for other operations
+    enum class AcademicStanding {
+        HonorRoll,       // 0
+        Unrestricted,   // 1
+        Probation,     // 2
+        Suspended,    // 3
+        NotEvaluated // 4
+    };
 
     //Student constructor
     Student(int idNum, const std::string& name, StudentYear StuYear);
@@ -60,7 +42,7 @@ public:
     void displayCourses()const;
 
     //gpa getter
-    int getGPA();
+    int getGPA() const;
 
     //academic standing getter/helper
     AcademicStanding getAcademicStanding();
@@ -80,6 +62,23 @@ public:
     static constexpr int MAXGPA = 4;
     static constexpr int MINCOURSES = 3;
     static constexpr int MAXCOURSES = 5;
+
+
+private:
+
+    //essentials for construction
+    std::string fullName;
+    int studentID;
+    std::list<std::string> courses;
+    StudentYear year;
+
+
+    //additional variables/trackers
+    double gpa = -1.0;
+    int numTardy = 0;
+    int numAbsent = 0;
+    AcademicStanding stuStanding;
+
 };
 
 #endif 

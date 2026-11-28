@@ -9,15 +9,9 @@
 
 
 // default constructor
-StudentManagement::StudentManagement(StudentGroup stuGroup) {
-	
-	//setup counter
-	determineCounter;
-		
-
-	// only one management object will be created, so we can initialize the map here
-	studentMap = std::map<int, Student>();
-
+StudentManagement::StudentManagement(StudentGroup group)
+	: stuGroup(group), counter(1001) {
+	determineCounter(group);
 }
 
 
@@ -48,7 +42,7 @@ void StudentManagement::determineCounter(StudentGroup stuGroup){
 
 }
 
-void StudentManagement::addStudent(const std::string& name, StudentYear StuYear) {
+void StudentManagement::addStudent(const std::string& name, Student::StudentYear StuYear) {
 
 	//temp student to add to map, student id will equal counter so it should be difficult to duplicate
 	//might need to create the student somewhere else, this is fine for now i guess.
@@ -83,11 +77,11 @@ void StudentManagement::getStudent(int stuID) {
 	auto it = studentMap.find(stuID);
 
 	if (it != studentMap.end()) {
-		std::cout << "Found student.";
+		std::cout << "\nFound student.\n";
 		it->second.displayInfo();
 	}
 	else {
-		std::cout << "Student with ID: "<< stuID << "not found.\n";
+		std::cout << "Student with ID: "<< stuID << " not found.\n";
 	}
 
 }

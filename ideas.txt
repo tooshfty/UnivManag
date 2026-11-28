@@ -1,6 +1,6 @@
 STUDENT
-	-maybe just add grade/year enum to help make sorting students easier
-	-ended up adding StudentYear and AcademicStanding 
+	-
+	-
 
 
 

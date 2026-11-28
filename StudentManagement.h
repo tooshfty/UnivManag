@@ -11,6 +11,9 @@
 
 class StudentManagement {
 
+
+public: 
+
 	enum StudentGroup {
 		Freshman,   // 0
 		Sophomore, // 1
@@ -18,29 +21,14 @@ class StudentManagement {
 		Senior,  // 3
 		Master  // 4
 	};
+
+	StudentGroup stuGroup;
 	
-
-private:
-   
-   StudentGroup stuGroup;
-
-	// map has key value pair, key is studentID, value is Student object 
-   std::map<int, Student> studentMap;
-
-   // counter to keep track of the next available student ID
-   int counter;
-   
-   
-
-
-public: 
-
-	
-	StudentYear StuYear;
+	Student::StudentYear StuYear;
 
     StudentManagement(StudentGroup stuGroup);
 
-	void addStudent(const std::string& name, StudentYear StuYear);
+	void addStudent(const std::string& name, Student::StudentYear StuYear);
 
 	int getCounter();
 
@@ -53,6 +41,15 @@ public:
 	void getStudent(int stuID);
 
 	void determineCounter(StudentGroup stuGroup) ;
+
+
+private:
+
+	// map has key value pair, key is studentID, value is Student object 
+	std::map<int, Student> studentMap;
+
+	// counter to keep track of the next available student ID
+	int counter;
 
 
 	

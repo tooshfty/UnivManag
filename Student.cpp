@@ -12,6 +12,11 @@ Student::Student(int idNum, const std::string& name,StudentYear stuYear) {
 }
 
 Student::AcademicStanding Student::getAcademicStanding() {
+
+    if (gpa < 0.0) {
+        return AcademicStanding::NotEvaluated;
+    }
+
     //Check for Suspension first (exceeded max absences/tardies or failing GPA)
     if (numAbsent >= MAXABSENT || numTardy >= MAXTARDY || gpa < 1.5) {
         return AcademicStanding::Suspended;
@@ -38,9 +43,9 @@ bool Student::canReg(AcademicStanding) {
 }
 
 
-int Student::getGPA() {
+int Student::getGPA()const {
     //Nice to have, not need
-    return 0;
+    return gpa;
 }
 
 void Student::displayInfo() const {
@@ -48,6 +53,7 @@ void Student::displayInfo() const {
     std::cout << "ID: " << studentID << std::endl;
     std::cout << "Year: " << yearToString(year) << std::endl;
     std::cout << "Academic Standing: "<< standingToString(stuStanding) << std::endl;
+    std::cout << "GPA: " << getGPA() << std::endl;
     displayCourses();
     
 }
@@ -68,6 +74,7 @@ std::string Student::standingToString(AcademicStanding standing) const {
     case AcademicStanding::Unrestricted: return "Unrestricted";
     case AcademicStanding::Probation:    return "Probation";
     case AcademicStanding::Suspended:    return "Suspended";
+    case AcademicStanding::NotEvaluated: return "Not evaluated";
     default:                             return "Unknown";
     }
 }
