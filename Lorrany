@@ -19,11 +19,11 @@ What the classes do
   StudentYear belongs to the student. StudentGroup describes the admin.
 
 Lorrany's checklist 
-[ ] Skim the Student constructor in Student.h. The three fields we need
+[✔] Skim the Student constructor in Student.h. The three fields we need
     for each sample student are ID(int), full name(string), and year(enum). You can leave GPA,
     attendance, academic standing, and courses out of this file for now. We can just add extra columns later
 
-[ ] In Excel or Google Sheets, put id, name, and year in the first three
+[✔] In Excel or Google Sheets, put id, name, and year in the first three
     cells of row 1. Add 60 fake students, one per row, 15 per year.
     Use these IDs and spell the years exactly as shown:
       Freshman    10001-10015
@@ -33,12 +33,12 @@ Lorrany's checklist
     Use each ID once. Use full names with spaces and keep commas out
     of names.
 
-[ ] Export the sheet as a comma-separated CSV named students.csv.
+[✔] Export the sheet as a comma-separated CSV named students.csv.
     In Excel, use Save As and choose CSV. In Google Sheets, use File >
     Download > Comma-separated values (.csv). A plain text editor
     works too if you type the commas yourself.
 
-[ ] Open students.csv in a text editor and check that it has one header
+[✔] Open students.csv in a text editor and check that it has one header
     and 60 student rows. The first two lines should look like this:
 
       id,name,year
