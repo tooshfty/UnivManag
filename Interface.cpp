@@ -2,7 +2,6 @@
 #include "Student.h"
 #include "StudentManagement.h"
 #include <iostream>
-#include <list>
 #include <sstream>
 #include <string>
 
@@ -18,7 +17,7 @@ void Interface::runMenu() {
 
 	// initialize admin 
 	// i wasnt able to get it to work so i named it jesus and now it works 
-	StudentManagement jesus();
+	StudentManagement jesus(1,"Jesus");
 	bool run = true;
 
 	//greeting 
@@ -99,7 +98,7 @@ void Interface::runMenu() {
 		//dynamic hint
 
 		if (inputCounter == 10) {
-			jesus.displayHints();
+			displayHints();
 			inputCounter = 0;
 		}
 
@@ -119,4 +118,30 @@ void Interface::displayHints() const {
 	std::cout << "(Enter '3' for hints)\n";
 	std::cout << "(Enter '4' to find student by ID)\n"; //maybe create a better switch menu with more dynamic ability
 	//find student, "what would you like to do with student 'john'" or something like that
+}
+
+
+
+void Interface::addStudentManagement() {
+
+
+	std::cout << "Please enter your name: ";
+	std::string name;
+	if (!std::getline(std::cin, name)) {
+		
+	}
+	if (name.find_first_not_of(" \t\r") == std::string::npos) {
+		std::cout << "Please enter a name.\n";
+		
+	}
+	StudentManagement newStuMan(stuManCounter, name);
+	stuManMap.emplace(stuManCounter, newStuMan);
+	++stuManCounter;
+}
+
+void Interface::addCourseManagement() {
+
+	
+	
+
 }

@@ -9,7 +9,8 @@
 
 
 // need to start workin on setup being input driven so objects are a bit more dynamic
-StudentManagement::StudentManagement(){
+//ID will need a little more work, i want to make sure it is unique and not easily duplicated
+StudentManagement::StudentManagement(int ID, std::string stuManName) : stuManID(ID), stuManName(stuManName) {
 	
 
 }
@@ -23,10 +24,6 @@ void StudentManagement::addStudent(const std::string& name, Student::StudentYear
 
 	//increment counter so next student automatically has legal iD value
 	++counter;
-
-	
-
-
 }
 
 int StudentManagement::getCounter() {
