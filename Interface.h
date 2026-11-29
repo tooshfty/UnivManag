@@ -11,6 +11,9 @@ public:
 
 	void runMenu();
 
+
+	void displayHints()const;
+
 private:
 
 };

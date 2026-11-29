@@ -14,16 +14,12 @@ class CourseManagement {
 
 public:
 
-	int courseCode;
-
-	std::string courseTitle;
-
-	std::string instructorName;
+	
 
 	std::map<std::string, Course> courseMap;
 
 
-	CourseManagement(int code, const std::string& title, const std::string& instructor);
+	CourseManagement();
 
 
 private:

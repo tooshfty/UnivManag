@@ -8,37 +8,9 @@
 #include <map>
 
 
-// default constructor
-StudentManagement::StudentManagement(StudentGroup group)
-	: stuGroup(group), counter(1001) {
-	determineCounter(group);
-}
-
-
-//admininistrators deal with students assigned to them by their school year.
-//counter will reflect studentID
-void StudentManagement::determineCounter(StudentGroup stuGroup){
+// need to start workin on setup being input driven so objects are a bit more dynamic
+StudentManagement::StudentManagement(){
 	
-	switch (stuGroup) {
-	case Freshman:
-		counter = 10001;
-		break;
-	case Sophomore:
-		counter = 20002;
-		break;
-	case Junior:
-		counter = 30003;
-		break;
-	case Senior:
-		counter = 40004;
-		break;
-	case Master:
-		counter = 10001;
-		break;
-	default:
-		break;
-	}
-
 
 }
 
@@ -97,16 +69,7 @@ void StudentManagement::getStudent(int stuID) {
 }
 
 
-	void StudentManagement::displayHints() {
-
-		std::cout << "\n[Commands]\n";
-		std::cout << "(Enter '-3' to quit)\n";
-		std::cout << "(Enter '1' to add)\n";
-		std::cout << "(Enter '2' to display students)\n";
-		std::cout << "(Enter '3' for hints)\n";
-		std::cout << "(Enter '4' to find student by ID)\n"; //maybe create a better switch menu with more dynamic ability
-		//find student, "what would you like to do with student 'john'" or something like that
-}
+	
 
 
 	

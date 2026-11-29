@@ -18,12 +18,12 @@ void Interface::runMenu() {
 
 	// initialize admin 
 	// i wasnt able to get it to work so i named it jesus and now it works 
-	StudentManagement jesus(StudentManagement::StudentGroup::Junior);
+	StudentManagement jesus();
 	bool run = true;
 
 	//greeting 
 	std::cout << "Welcome.\n";
-	jesus.displayHints();
+	displayHints();
 	int inputCounter = 0;
 
 
@@ -69,7 +69,7 @@ void Interface::runMenu() {
 			jesus.displayStudents(jesus.getStudentMap());
 		}
 		else if (input == 3) {
-			jesus.displayHints();
+			displayHints();
 		}
 		else if (input == 4) {
 			std::cout << "Enter the student ID: ";
@@ -108,4 +108,15 @@ void Interface::runMenu() {
 	}
 
 
+}
+
+void Interface::displayHints() const {
+
+	std::cout << "\n[Commands]\n";
+	std::cout << "(Enter '-3' to quit)\n";
+	std::cout << "(Enter '1' to add)\n";
+	std::cout << "(Enter '2' to display students)\n";
+	std::cout << "(Enter '3' for hints)\n";
+	std::cout << "(Enter '4' to find student by ID)\n"; //maybe create a better switch menu with more dynamic ability
+	//find student, "what would you like to do with student 'john'" or something like that
 }

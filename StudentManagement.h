@@ -14,19 +14,10 @@ class StudentManagement {
 
 public: 
 
-	enum StudentGroup {
-		Freshman,   // 0
-		Sophomore, // 1
-		Junior,   // 2
-		Senior,  // 3
-		Master  // 4
-	};
-
-	StudentGroup stuGroup;
 	
 	Student::StudentYear StuYear;
 
-    StudentManagement(StudentGroup stuGroup);
+    StudentManagement();
 
 	void addStudent(const std::string& name, Student::StudentYear StuYear);
 
@@ -34,13 +25,11 @@ public:
 
 	void displayStudents(const std::map<int, Student>& stuMap);
 
-	void displayHints();
-
 	const std::map<int, Student>& getStudentMap() const;
 	
 	void getStudent(int stuID);
 
-	void determineCounter(StudentGroup stuGroup) ;
+	void determineCounter() ;
 
 
 private:
@@ -49,10 +38,14 @@ private:
 	std::map<int, Student> studentMap;
 
 	// counter to keep track of the next available student ID
-	int counter;
-
-
+	// Shared by all instances, hidden from outside modification
+	inline static int counter = 0; 
 	
+	std::string stuManName;
+
+
+
+
 };
 
 

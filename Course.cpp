@@ -1,6 +1,8 @@
 #include "Course.h"
 
 
+
+// good enough for now, can add extra features for handling students academic standing etc.
 Course::Course(int code, const std::string& title, const std::string& instructor, int cap)
 	: courseCode(code), courseTitle(title), instructorName(instructor), capacity(cap) {
 	stuRoster = std::set<int>();
