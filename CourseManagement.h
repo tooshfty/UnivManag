@@ -49,9 +49,9 @@ private:
 
 	int courseIDCounter = 1001;
 
-
-
-
+// Record student enrollment activity
+	void logEnrollment(int studentID, int courseCode,
+    const std::string& action);
 
 };
 
