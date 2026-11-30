@@ -2,12 +2,14 @@
 #define COURSEMANAGEMENT_H
 #include "Course.h"
 #include "Student.h"
-#include "StudentManagement.h"
 #include <vector>
 #include <algorithm>
 #include <list>
 #include <string>
 #include <map>
+
+
+class StudentManagement;
 
 class CourseManagement {
 

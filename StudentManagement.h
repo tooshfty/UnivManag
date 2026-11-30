@@ -1,7 +1,6 @@
 #ifndef StudentManagement_H
 #define StudentManagement_H
 #include "Student.h"
-#include "CourseManagement.h"
 #include <vector>
 #include <algorithm>
 #include <list>

@@ -132,7 +132,7 @@ void Student::dropCourse(int courseCode, int dropResult) {
 
     if (dropResult == 2) {
         std::string courseStr = std::to_string(courseCode);
-        auto it = std::find(courses.begin(), courses.end(), courseStr);
+        auto it = std::find(courses.begin(), courses.end(), courseCode);
         if (it != courses.end()) {
             courses.erase(it);
         }

@@ -28,6 +28,14 @@ void Course::displayCourseInfo() const {
 //can implement checking for academic standing later
 int Course::enrollStudent(int studentID) {
 
+	if (waitList.contains(studentID)) {
+		std::cout << "Student is already on the waitlist.\n";
+		return 3;
+	}
+
+
+
+
 	if(!stuRoster.contains(studentID)&& stuRoster.size() < capacity) {
 		stuRoster.insert(studentID);
 		std::cout << "Student has been enrolled in the course.\n";
@@ -46,21 +54,18 @@ int Course::enrollStudent(int studentID) {
 
 
 int Course::dropStudent(int studentID) {
-
-	if (!stuRoster.contains(studentID)) {
-		std::cout << "Student not found on roster, no changes.\n";
-		return 1;
-	}
-	else if (stuRoster.contains(studentID)) {
-		stuRoster.erase(studentID);
+	if (stuRoster.erase(studentID) != 0) {
 		std::cout << "Student has been dropped from roster.\n";
 		return 2;
 	}
-	else if (waitList.contains(studentID)) {
-		waitList.erase(studentID);
+
+	if (waitList.erase(studentID) != 0) {
 		std::cout << "Student has been dropped from waitlist.\n";
 		return 3;
 	}
+
+	std::cout << "Student not found on the roster or waitlist.\n";
+	return 1;
 }
 
 

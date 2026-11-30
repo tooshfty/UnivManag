@@ -1,4 +1,5 @@
 #include "CourseManagement.h"
+#include "StudentManagement.h"
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
@@ -33,10 +34,12 @@ void CourseManagement::enrollStudent(StudentManagement& stuManager, int studentI
 		return;
 	}
 
-	if (course->second.enrollStudent(studentID) == 1) {
+	const int result = course->second.enrollStudent(studentID);
+
+	if (result == 1) {
 		student->addCourse(courseCode);
 	}
-	else if (course->second.enrollStudent(studentID) == 2) {
+	else if (result == 2) {
 		student->waitlistCourse(courseCode);
 	}
 
