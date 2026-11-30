@@ -5,7 +5,6 @@
 #include <vector>
 #include <algorithm>
 #include <list>
-#include <algorithm>
 #include <string>
 #include <map>
 
@@ -24,6 +23,8 @@ public:
 	void addCourse(int courseCode, const std::string& courseTitle, const std::string& instructor,  int maxStudents, int waitListCap);
 
 
+// Load existing courses from a CSV file
+    void loadCoursesFromFile(const std::string& filename);
 
 private:
 
@@ -39,15 +40,5 @@ private:
 
 };
 
-
-
-
-
-
-
-
-
-
-
-
 #endif
+

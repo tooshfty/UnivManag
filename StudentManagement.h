@@ -29,7 +29,10 @@ public:
 	
 	void getStudent(int stuID);
 
-	void determineCounter() ;
+	void determineCounter();
+
+// Load existing students from a CSV file
+void loadStudentsFromFile(const std::string& filename);
 
 
 private:

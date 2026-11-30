@@ -1,5 +1,13 @@
 #include "CourseManagement.h"
+#include <fstream>
+#include <sstream>
+#include <stdexcept>
+#include <iostream>
 
+// CourseManagement constructor
+CourseManagement::CourseManagement() {
+
+}
 
 CourseManagement::CourseManagement(int ID, std::string courseManName, std::string password) : courseManID(ID), courseManName(courseManName), courseManPassword(password) {
 	// Constructor implementation (if needed)

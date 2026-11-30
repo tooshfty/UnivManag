@@ -44,7 +44,7 @@ Lorrany's checklist
       id,name,year
       10001,David Davidson,Freshman
 
-[ ] Feel free to upload it to the repo, if you feel up to it it would be SUPER helpful to do the same thing 
+[✔] Feel free to upload it to the repo, if you feel up to it it would be SUPER helpful to do the same thing 
   with a list of courses. The courses should follow a similar organization, for now all we would need are 
   course codes(int), course title(string), instructor title(string), and i think thats fine for now.
 

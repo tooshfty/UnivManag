@@ -3,9 +3,11 @@
 #include <vector>
 #include <algorithm>
 #include <list>
-#include <algorithm>
 #include <iostream>
 #include <map>
+#include <fstream>
+#include <sstream>
+#include <stdexcept>
 
 
 // need to start workin on setup being input driven so objects are a bit more dynamic
@@ -68,8 +70,92 @@ void StudentManagement::getStudent(int stuID) {
 
 }
 
+void StudentManagement::loadStudentsFromFile(const std::string& filename) {
 
-	
+    std::ifstream file(filename);
 
+    if (!file.is_open()) {
+        std::cout << "Unable to open " << filename << std::endl;
+        return;
+    }
+
+    std::string line;
+
+    // Skip the CSV header
+    std::getline(file, line);
+
+    int loadedStudents = 0;
+
+    // Read each student row
+    while (std::getline(file, line)) {
+
+        std::stringstream ss(line);
+
+        std::string idString;
+        std::string name;
+        std::string yearString;
+
+        if (!std::getline(ss, idString, ',') ||
+            !std::getline(ss, name, ',') ||
+            !std::getline(ss, yearString)) {
+            continue;
+        }
+
+        // Remove carriage return if present
+        if (!yearString.empty() && yearString.back() == '\r') {
+            yearString.pop_back();
+        }
+
+        int id;
+
+        try {
+            std::size_t pos;
+            id = std::stoi(idString, &pos);
+
+            if (pos != idString.size() || id <= 0) {
+                continue;
+            }
+        }
+        catch (const std::exception&) {
+            continue;
+        }
+
+        Student::StudentYear year;
+
+        // Convert the year string into the StudentYear enum
+        if (yearString == "Freshman") {
+            year = Student::Freshman;
+        }
+        else if (yearString == "Sophomore") {
+            year = Student::Sophomore;
+        }
+        else if (yearString == "Junior") {
+            year = Student::Junior;
+        }
+        else if (yearString == "Senior") {
+            year = Student::Senior;
+        }
+        else {
+            continue;
+        }
+
+        // Construct a student and insert it into the map
+        Student newStudent(id, name, year);
+
+        if (studentMap.emplace(id, newStudent).second) {
+            ++loadedStudents;
+        }
+
+        // Prevent future student IDs from duplicating existing IDs
+        if (id >= counter) {
+            counter = id + 1;
+        }
+    }
+
+    file.close();
+
+    std::cout << loadedStudents
+              << " students loaded successfully." << std::endl;
+}
 
 	
