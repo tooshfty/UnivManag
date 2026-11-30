@@ -38,7 +38,9 @@ const std::map<int, Student>& StudentManagement::getStudentMap() const {
 	return studentMap;
 }
 
-void StudentManagement::displayStudents(const std::map<int, Student>& stuMap) {
+
+//i could see some benefit to making functions like this more generic to change text based on what we need to display
+void StudentManagement::displayStudents(const std::map<int, Student>& stuMap, const CourseManagement& courseMan) {
 
 	std::cout << "..................................\n";
 	// ternary more elegant for basic if else
@@ -48,20 +50,20 @@ void StudentManagement::displayStudents(const std::map<int, Student>& stuMap) {
 
 
 	for (const auto& [id, Student] : stuMap) {
-		Student.displayInfo();
+		Student.displayInfo(courseMan);
 		//std::cout << "..................................\n";
 	}
 	std::cout << "...............end................\n";
 	std::cout << "..................................\n";
 }
 
-void StudentManagement::getStudent(int stuID) {
+void StudentManagement::getStudent(int stuID, const CourseManagement& courseMan) {
 	
 	auto it = studentMap.find(stuID);
 
 	if (it != studentMap.end()) {
 		std::cout << "\n----------Student found.----------\n";
-		it->second.displayInfo();
+		it->second.displayInfo(courseMan);
 		std::cout << "\n--------------end-----------------\n";
 	}
 	else {
@@ -159,3 +161,11 @@ void StudentManagement::loadStudentsFromFile(const std::string& filename) {
 }
 
 	
+Student* StudentManagement::findStudent(int stuID) {
+
+	auto it = studentMap.find(stuID);
+	if (it != studentMap.end()) {
+		return &(it->second);
+	}
+	return nullptr;
+}

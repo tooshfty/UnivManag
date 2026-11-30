@@ -19,10 +19,20 @@ public:
 	void displayHints()const;
 
 
-	//both of these may need to be const need to dblcheck
-	void buildStudent(StudentManagement stuMan);
+	//these did in fact need to be const
+	void buildStudent(StudentManagement& stuMan);
+	void buildCourse(CourseManagement& courseMan);
 
-	void findStudent(StudentManagement stuMan);
+	void findStudent(StudentManagement& stuMan, CourseManagement& courseMan);
+
+	void registerStudent(StudentManagement& stuMan, CourseManagement& courseMan);
+	
+	void dropStudent(StudentManagement& stuMan, CourseManagement& courseMan);
+	void removeCourse(StudentManagement& stuMan, CourseManagement& courseMan);
+	std::string promptText(const std::string& message);
+	int promptNum(const std::string& message, int minimum = 1);
+	void findCourse(CourseManagement& courseMan);
+
 
 private:
 
@@ -33,9 +43,9 @@ private:
 	
 
 	void addStudentManagement();
-	void addCourseManagement();
 
 	void initialize(int stuManID);
 
+	
 };
 #endif

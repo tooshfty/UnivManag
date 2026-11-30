@@ -7,10 +7,10 @@
 #include <string>
 
 
+
+class CourseManagement;//courseMan always gets the job done
+
 // Student class definition
-
-
-
 class Student {
 
 public:
@@ -36,16 +36,22 @@ public:
     Student(int idNum, const std::string& name, StudentYear StuYear);
 
     //Student printing helper
-    void displayInfo() const;
+    void displayInfo(const CourseManagement& courseMan) const;
 
     //Student printing helper
-    void displayCourses()const;
-
+    void displayCourses(const CourseManagement& courseMan) const;
+    void displayWaitlist(const CourseManagement& courseMan) const;
     //gpa getter
     double getGPA() const;
 
     //academic standing getter/helper
     AcademicStanding getAcademicStanding();
+
+
+    void addCourse(int courseCode);
+    void dropCourse(int courseCode, int dropResult);
+	void waitlistCourse(int courseCode);
+ 
 
 
     //Student status helperz
@@ -54,6 +60,12 @@ public:
     std::string standingToString(AcademicStanding standing) const;
 
     std::string yearToString(StudentYear yr) const;
+
+
+
+
+
+
 
     //constants variables
     static constexpr int MAXTARDY = 15;
@@ -69,7 +81,10 @@ private:
     //essentials for construction
     std::string fullName;
     int studentID;
-    std::list<std::string> courses;
+	//list of courses student is enrolled in, list of courses student is waitlisted for
+    //might need int instead of string, but prolly need a helper for displaying course inf 
+    std::list<int> courses;
+    std::list<int> waitlistCourses;
     StudentYear year;
 
 

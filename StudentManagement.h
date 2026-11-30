@@ -1,12 +1,16 @@
 #ifndef StudentManagement_H
 #define StudentManagement_H
 #include "Student.h"
+#include "CourseManagement.h"
 #include <vector>
 #include <algorithm>
 #include <list>
 #include <algorithm>
 #include <iostream>
 #include <map>
+
+
+class CourseManagement; //literally always smh
 
 
 class StudentManagement {
@@ -23,13 +27,15 @@ public:
 
 	int getCounter();
 
-	void displayStudents(const std::map<int, Student>& stuMap);
+	void displayStudents(const std::map<int, Student>& stuMap, const CourseManagement& courseMan);
 
 	const std::map<int, Student>& getStudentMap() const;
 	
-	void getStudent(int stuID);
+	void getStudent(int stuID, const CourseManagement& courseMan);
 
 	void determineCounter();
+
+	Student* findStudent(int stuID);
 
 // Load existing students from a CSV file
 void loadStudentsFromFile(const std::string& filename);
@@ -42,7 +48,7 @@ private:
 
 	// counter to keep track of the next available student ID
 	// Shared by all instances, hidden from outside modification
-	inline static int counter = 0; 
+	int counter = 1001; 
 	
 	std::string stuManName;
 

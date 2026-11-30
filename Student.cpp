@@ -1,4 +1,5 @@
 #include "Student.h"
+#include "CourseManagement.h"
 #include <iostream>
 #include <random>
 
@@ -6,7 +7,8 @@
 Student::Student(int idNum, const std::string& name,StudentYear stuYear) {
     fullName = name;
     studentID = idNum;
-    courses = std::list <std::string>();
+    courses = std::list <int>();
+	waitlistCourses = std::list<int>();
     year = stuYear;
     stuStanding = getAcademicStanding();
 }
@@ -48,27 +50,49 @@ double Student::getGPA()const {
     return gpa;
 }
 
-void Student::displayInfo() const {
+void Student::displayInfo(const CourseManagement& courseMan) const {
     std::cout << "..................................\n";
     std::cout << "Name: " << fullName << std::endl;
     std::cout << "ID: " << studentID << std::endl;
     std::cout << "Year: " << yearToString(year) << std::endl;
     std::cout << "Academic Standing: "<< standingToString(stuStanding) << std::endl;
     std::cout << "GPA: " << getGPA() << std::endl;
-    displayCourses();
-    std::cout << "..................................\n";
+    std::cout << "Enrolled courses: ";
+    displayCourses(courseMan);
+    std::cout << "Waitlisted courses: ";
+    displayWaitlist(courseMan);
+    std::cout << "\n..................................\n";
     
 }
 
 
-void Student::displayCourses() const{
-    for (const auto& course : courses) {
-        std::cout << course << " ";
-    }
+void Student::displayCourses(const CourseManagement& courseMan) const {
 
+    for (const auto& code : courses) {
+        auto it = courseMan.courseMap.find(code);
+
+        if (it != courseMan.courseMap.end()) {
+            std::cout << it->first << " - " << it->second.courseTitle << '\n';
+        }
+        else {
+            std::cout << code << " - Course unavailable\n";
+        }
+    }
 }
 
+void Student::displayWaitlist(const CourseManagement& courseMan) const {
 
+    for (const auto& code : waitlistCourses) {
+        auto it = courseMan.courseMap.find(code);
+
+        if (it != courseMan.courseMap.end()) {
+            std::cout << it->first << " - " << it->second.courseTitle << '\n';
+        }
+        else {
+            std::cout << code << " - Course unavailable\n";
+        }
+    }
+}
 
 std::string Student::standingToString(AcademicStanding standing) const {
     switch (standing) {
@@ -90,3 +114,38 @@ std::string Student::yearToString(StudentYear yr) const {
     default:        return "Unknown";
     }
 }
+
+
+void Student::addCourse(int courseCode) {
+
+	courses.push_back((courseCode));
+    
+}
+
+void Student::waitlistCourse(int courseCode) {
+
+    waitlistCourses.push_back(courseCode);
+
+}
+
+void Student::dropCourse(int courseCode, int dropResult) {
+
+    if (dropResult == 2) {
+        std::string courseStr = std::to_string(courseCode);
+        auto it = std::find(courses.begin(), courses.end(), courseStr);
+        if (it != courses.end()) {
+            courses.erase(it);
+        }
+    }
+    else if (dropResult == 3) {
+        auto it = std::find(waitlistCourses.begin(), waitlistCourses.end(), courseCode);
+        if (it != waitlistCourses.end()) {
+            waitlistCourses.erase(it);
+        }
+
+    }
+
+	
+
+}
+

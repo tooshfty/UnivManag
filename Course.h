@@ -29,7 +29,10 @@ public:
 
 	void displayCourseInfo() const;
 
-	void enrollStudent(int studentID);
+	int enrollStudent(int studentID);
+
+	int dropStudent(int studentID);
+
 
 private:
 

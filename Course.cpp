@@ -24,19 +24,43 @@ void Course::displayCourseInfo() const {
 	std::cout << "..................................\n";
 }
 
-
+//int return over bool because 3 options means we can look for specific values to indicate the status.
 //can implement checking for academic standing later
-void Course::enrollStudent(int studentID) {
+int Course::enrollStudent(int studentID) {
 
 	if(!stuRoster.contains(studentID)&& stuRoster.size() < capacity) {
 		stuRoster.insert(studentID);
 		std::cout << "Student has been enrolled in the course.\n";
+		return 1;
 	}
 	else if (!stuRoster.contains(studentID) && stuRoster.size() == capacity && waitList.size() < waitListCap) {
 		waitList.insert(studentID);
 		std::cout << "Student has been added to the wait list.\n";
+		return 2;
 	}
 	else {
 		std::cout << "Student is already enrolled or wait list is full.\n";
+		return 3;
 	}
 }
+
+
+int Course::dropStudent(int studentID) {
+
+	if (!stuRoster.contains(studentID)) {
+		std::cout << "Student not found on roster, no changes.\n";
+		return 1;
+	}
+	else if (stuRoster.contains(studentID)) {
+		stuRoster.erase(studentID);
+		std::cout << "Student has been dropped from roster.\n";
+		return 2;
+	}
+	else if (waitList.contains(studentID)) {
+		waitList.erase(studentID);
+		std::cout << "Student has been dropped from waitlist.\n";
+		return 3;
+	}
+}
+
+
