@@ -61,44 +61,53 @@ void Interface::runMenu() {
 		case 1:
 			buildStudent(jesus);
 			break;
-		case 2:
-			findStudent(jesus,jezuz);
-			break;
-		case 3:
-			registerStudent(jesus, jezuz);
-			break;
-		case 4:
-			dropStudent(jesus, jezuz);
-			break;
-		case 5:
-			jesus.displayStudents(jesus.getStudentMap(),jezuz);
-			break;
-		case 6:
-			buildCourse(jezuz);
-			break;
-		case 7:
-			jezuz.displayCourses(jezuz.getCourseMap());
-			break;
-		case 8:
-			findCourse(jezuz,jesus);
-			break;
-		case 9: {
+			// remove student
+		case 2: {
 			int id = promptNum("Enter the student ID to remove: ");
-			if (id != -1) jesus.removeStudent(id);
+			if (id != -1) {
+				jesus.removeStudent(id);
+			}
 			break;
 		}
-		case 10:
-			displayHints();
-			break;
-		case 11: {
+
+			  // rename student
+		case 3: {
 			int id = promptNum("Enter the student ID to rename: ");
 			if (id == -1) break;
 
 			std::string name = promptText("Enter the new name: ");
-			if (!name.empty()) jesus.renameStudent(id, name);
+			if (!name.empty()) {
+				jesus.renameStudent(id, name);
+			}
 			break;
 		}
-		case 12: {
+			// find student
+		case 4:
+			findStudent(jesus, jezuz);
+			break;
+			// register student
+		case 5:
+			registerStudent(jesus, jezuz);
+			break;
+			// drop student
+		case 6:
+			dropStudent(jesus, jezuz);
+			break;
+			// display students
+		case 7:
+			jesus.displayStudents(jesus.getStudentMap(), jezuz);
+			break;
+			// create new course
+		case 8:
+			buildCourse(jezuz);
+			break;
+			// remove a course 
+		case 9: {
+			removeCourse(jesus, jezuz);
+			break;
+		}
+			  // edit course info
+		case 10: {
 			int id = promptNum("Enter the course ID to edit: ");
 			if (id == -1) break;
 
@@ -109,18 +118,33 @@ void Interface::runMenu() {
 			if (!instructor.empty()) jezuz.updateCourse(id, title, instructor);
 			break;
 		}
-		case 13:
-			removeCourse(jesus, jezuz);
+			// find course by id
+		case 11: {
+			findCourse(jezuz, jesus);
 			break;
+		}
+			   // display courses
+		case 12: {
+			jezuz.displayCourses(jezuz.getCourseMap());
+			break;
+		}
+			   // display hints
+		case 13:
+			displayHints();
+			break;
+			// save students to file
 		case 14:
 			jesus.saveStudentsToFile(savedStudents);
 			break;
+			// save courses to file
 		case 15:
 			jezuz.saveCoursesToFile(savedCourses);
 			break;
+			// quit
 		case 0:
 			std::cout << "Exiting.\n";
 			return;
+			// default
 		default:
 			std::cout << "Unknown menu option.\n";
 
@@ -143,25 +167,31 @@ void Interface::runMenu() {
 }
 
 void Interface::displayHints() const {
-
-	std::cout << "\n[Commands]\n";
+	
+	std::cout << "\n------------------[Commands]--------------------\n";
+	std::cout << "--------------(Student Management)--------------\n";
 	std::cout << "(Enter '1' to add a new student)\n";
 	std::cout << "(Enter '2' to find student by ID)\n"; //maybe create a better switch menu with more dynamic ability
 	//find student, "what would you like to do with student 'john'" or something like that
 	std::cout << "(Enter '3' to register students for courses)\n";
 	std::cout << "(Enter '4' to drop students from courses)\n";
 	std::cout << "(Enter '5' to display students)\n";
-	std::cout << "(Enter '6' to create a course)\n";
-	std::cout << "(Enter '7' to display courses)\n";
-	std::cout << "(Enter '8' to find course by ID)\n";
-	std::cout << "(Enter '9' to Remove student)\n";
-	std::cout << "(Enter '10' to display hints)\n";
-	std::cout << "(Enter '11' to rename student)\n";
-	std::cout << "(Enter '12' to edit course by ID)\n";
-	std::cout << "(Enter '13' to remove course)\n";
+	std::cout << "(Enter '6' to Remove student)\n";
+	std::cout << "(Enter '7' to rename student)\n";
+	std::cout << "------------------------------------------------\n";
+	std::cout << "--------------(Course Management)---------------\n";
+	std::cout << "(Enter '8' to create a course)\n";
+	std::cout << "(Enter '9' to display courses)\n";
+	std::cout << "(Enter '10' to find course by ID)\n";
+	std::cout << "(Enter '11' to edit course by ID)\n";
+	std::cout << "(Enter '12' to remove course)\n";
+	std::cout << "------------------------------------------------\n";
+	std::cout << "-------------------(Misc)-----------------------\n";
+	std::cout << "(Enter '13' to display hints)\n";
 	std::cout << "(Enter '14' to save student lists)\n";
 	std::cout << "(Enter '15' to save course lists)\n";
 	std::cout << "(Enter '0' to quit)\n";
+	std::cout << "------------------------------------------------\n";
 }
 
 
