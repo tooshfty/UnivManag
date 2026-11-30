@@ -6,14 +6,7 @@
 #include <string>
 #include "Interface.h"
 
-
-
 int main() {
-
-	Interface interface;
-
+    Interface interface;
     interface.runMenu();
-
-
-    
 }

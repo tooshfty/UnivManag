@@ -1,31 +1,14 @@
 #include "Course.h"
 #include <iterator>
 
-
-// good enough for now, can add extra features for handling students academic standing etc.
 Course::Course(int code, const std::string& title, const std::string& instructor, int cap, int waitListCap)
 	: courseCode(code), courseTitle(title), instructorName(instructor), capacity(cap), waitListCap(waitListCap) {
 	stuRoster = std::set<int>();
-	
-
 
 }
 
-
-
-void Course::displayCourseInfo() const {
-
-	std::cout << "..................................\n";
-	std::cout << "Course Code: " << courseCode << std::endl;
-	std::cout << "Course Title: " << courseTitle << std::endl;
-	std::cout << "Instructor Name: " << instructorName << std::endl;
-	std::cout << "Capacity: " << capacity << std::endl;
-	std::cout << "Wait List Capacity: " << waitListCap << std::endl;
-	std::cout << "..................................\n";
-}
-
-//int return over bool because 3 options means we can look for specific values to indicate the status.
-//can implement checking for academic standing later
+// enrollment and drop
+// enroll returns 1 for a seat, 2 for the waitlist, or 3 for rejection
 int Course::enrollStudent(int studentID) {
     if (stuRoster.contains(studentID)) {
         std::cout << "Student is already enrolled.\n";
@@ -83,4 +66,14 @@ int Course::dropStudent(int studentID) {
     return 1;
 }
 
+// course display
+void Course::displayCourseInfo() const {
 
+	std::cout << "..................................\n";
+	std::cout << "Course Code: " << courseCode << std::endl;
+	std::cout << "Course Title: " << courseTitle << std::endl;
+	std::cout << "Instructor Name: " << instructorName << std::endl;
+	std::cout << "Capacity: " << capacity << std::endl;
+	std::cout << "Wait List Capacity: " << waitListCap << std::endl;
+	std::cout << "..................................\n";
+}

@@ -10,16 +10,13 @@
 #include <stdexcept>
 #include <filesystem>
 
-
-// need to start workin on setup being input driven so objects are a bit more dynamic
-//ID will need a little more work, i want to make sure it is unique and not easily duplicated
 StudentManagement::StudentManagement(int ID, std::string stuManName, std::string password) : stuManID(ID), stuManName(stuManName), stuManPassword(password) {
-	
 
 }
 
+// student records
 void StudentManagement::addStudent(const std::string& name, Student::StudentYear StuYear) {
-	
+
 	//temp student to add to map, student id will equal counter so it should be difficult to duplicate
 	//might need to create the student somewhere else, this is fine for now i guess.
 	Student tempStu(counter, name,StuYear);
@@ -27,10 +24,37 @@ void StudentManagement::addStudent(const std::string& name, Student::StudentYear
 
 	//increment counter so next student automatically has legal iD value
 	++counter;
-	
 
 }
 
+void StudentManagement::renameStudent(int id, const std::string& name) {
+    Student* student = findStudent(id);
+    if (student == nullptr) {
+        std::cout << "Student not found.\n";
+        return;
+    }
+
+    student->setName(name);
+    std::cout << "Student updated.\n";
+}
+
+void StudentManagement::removeStudent(int id) {
+    auto student = studentMap.find(id);
+    if (student == studentMap.end()) {
+        std::cout << "Student not found.\n";
+        return;
+    }
+
+    if (student->second.hasCourses()) {
+        std::cout << "Drop the student's courses and waitlist entries first.\n";
+        return;
+    }
+
+    studentMap.erase(student);
+    std::cout << "Student removed.\n";
+}
+
+// lookup and display
 int StudentManagement::getCounter() {
 	return counter;
 }
@@ -39,27 +63,17 @@ const std::map<int, Student>& StudentManagement::getStudentMap() const {
 	return studentMap;
 }
 
+Student* StudentManagement::findStudent(int stuID) {
 
-//i could see some benefit to making functions like this more generic to change text based on what we need to display
-void StudentManagement::displayStudents(const std::map<int, Student>& stuMap, const CourseManagement& courseMan) {
-
-	std::cout << "..................................\n";
-	// ternary more elegant for basic if else
-	std::cout << ((stuMap.empty()) ? 
-		"......No students to display......\n..................................\n" :
-		".......Displaying Students........\n");
-
-
-	for (const auto& [id, Student] : stuMap) {
-		Student.displayInfo(courseMan);
-		//std::cout << "..................................\n";
+	auto it = studentMap.find(stuID);
+	if (it != studentMap.end()) {
+		return &(it->second);
 	}
-	std::cout << "...............end................\n";
-	std::cout << "..................................\n";
+	return nullptr;
 }
 
 void StudentManagement::getStudent(int stuID, const CourseManagement& courseMan) {
-	
+
 	auto it = studentMap.find(stuID);
 
 	if (it != studentMap.end()) {
@@ -73,6 +87,23 @@ void StudentManagement::getStudent(int stuID, const CourseManagement& courseMan)
 
 }
 
+void StudentManagement::displayStudents(const std::map<int, Student>& stuMap, const CourseManagement& courseMan) {
+
+	std::cout << "..................................\n";
+	// ternary more elegant for basic if else
+	std::cout << ((stuMap.empty()) ?
+		"......No students to display......\n..................................\n" :
+		".......Displaying Students........\n");
+
+	for (const auto& [id, Student] : stuMap) {
+		Student.displayInfo(courseMan);
+		//std::cout << "..................................\n";
+	}
+	std::cout << "...............end................\n";
+	std::cout << "..................................\n";
+}
+
+// csv files
 void StudentManagement::loadStudentsFromFile(const std::string& filename) {
 
     std::ifstream file(filename);
@@ -160,45 +191,6 @@ void StudentManagement::loadStudentsFromFile(const std::string& filename) {
     std::cout << loadedStudents
               << " students loaded successfully." << std::endl;
 }
-
-	
-Student* StudentManagement::findStudent(int stuID) {
-
-	auto it = studentMap.find(stuID);
-	if (it != studentMap.end()) {
-		return &(it->second);
-	}
-	return nullptr;
-}
-
-
-void StudentManagement::renameStudent(int id, const std::string& name) {
-    Student* student = findStudent(id);
-    if (student == nullptr) {
-        std::cout << "Student not found.\n";
-        return;
-    }
-
-    student->setName(name);
-    std::cout << "Student updated.\n";
-}
-
-void StudentManagement::removeStudent(int id) {
-    auto student = studentMap.find(id);
-    if (student == studentMap.end()) {
-        std::cout << "Student not found.\n";
-        return;
-    }
-
-    if (student->second.hasCourses()) {
-        std::cout << "Drop the student's courses and waitlist entries first.\n";
-        return;
-    }
-
-    studentMap.erase(student);
-    std::cout << "Student removed.\n";
-}
-
 
 void StudentManagement::saveStudentsToFile(const std::string& filename) const {
     for (const auto& [id, student] : studentMap) {

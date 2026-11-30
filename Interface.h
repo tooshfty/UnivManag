@@ -7,45 +7,37 @@
 #include "CourseManagement.h"
 
 class Interface {
-
 public:
+    Interface();
 
+    // main menu
+    void runMenu();
+    void displayHints()const;
 
-	Interface();
+    // student and course commands
+    void buildStudent(StudentManagement& stuMan);
+    void findStudent(StudentManagement& stuMan, CourseManagement& courseMan);
+    void buildCourse(CourseManagement& courseMan);
+    void findCourse(CourseManagement& courseMan, const StudentManagement& stuMan);
+    void removeCourse(StudentManagement& stuMan, CourseManagement& courseMan);
 
-	void runMenu();
+    // enrollment commands
+    void registerStudent(StudentManagement& stuMan, CourseManagement& courseMan);
+    void dropStudent(StudentManagement& stuMan, CourseManagement& courseMan);
 
-
-	void displayHints()const;
-
-
-	//these did in fact need to be const
-	void buildStudent(StudentManagement& stuMan);
-	void buildCourse(CourseManagement& courseMan);
-
-	void findStudent(StudentManagement& stuMan, CourseManagement& courseMan);
-
-	void registerStudent(StudentManagement& stuMan, CourseManagement& courseMan);
-	
-	void dropStudent(StudentManagement& stuMan, CourseManagement& courseMan);
-	void removeCourse(StudentManagement& stuMan, CourseManagement& courseMan);
-	std::string promptText(const std::string& message);
-	int promptNum(const std::string& message, int minimum = 1);
-	void findCourse(CourseManagement& courseMan, const StudentManagement& stuMan);
-
+    // input helpers
+    std::string promptText(const std::string& message);
+    int promptNum(const std::string& message, int minimum = 1);
 
 private:
+    // manager setup
+    void addStudentManagement();
+    void initialize(int stuManID);
 
-
-	std::map<int, StudentManagement> stuManMap;
-	std::map<int, CourseManagement> courseManMap;
-	inline static int stuManCounter = 101;
-	
-
-	void addStudentManagement();
-
-	void initialize(int stuManID);
-
-	
+    // manager records and next manager id
+    std::map<int, StudentManagement> stuManMap;
+    std::map<int, CourseManagement> courseManMap;
+    inline static int stuManCounter = 101;
 };
+
 #endif

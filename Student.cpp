@@ -3,7 +3,6 @@
 #include <iostream>
 #include <random>
 
-
 Student::Student(int idNum, const std::string& name,StudentYear stuYear) {
     fullName = name;
     studentID = idNum;
@@ -11,6 +10,12 @@ Student::Student(int idNum, const std::string& name,StudentYear stuYear) {
 	waitlistCourses = std::list<int>();
     year = stuYear;
     stuStanding = getAcademicStanding();
+}
+
+// academic accessors and checks
+double Student::getGPA()const {
+    //Nice to have, not need
+    return gpa;
 }
 
 Student::AcademicStanding Student::getAcademicStanding() {
@@ -37,19 +42,44 @@ Student::AcademicStanding Student::getAcademicStanding() {
     }
 }
 
-
-//deal with later, maybe in another class
 bool Student::canReg(AcademicStanding) {
     //Nice to have, not need
     return false;
 }
 
+// enrolled and waitlisted courses
+void Student::addCourse(int courseCode) {
 
-double Student::getGPA()const {
-    //Nice to have, not need
-    return gpa;
+	courses.push_back((courseCode));
+
 }
 
+void Student::waitlistCourse(int courseCode) {
+
+    waitlistCourses.push_back(courseCode);
+
+}
+
+void Student::dropCourse(int courseCode, int dropResult) {
+
+    if (dropResult == 2) {
+        std::string courseStr = std::to_string(courseCode);
+        auto it = std::find(courses.begin(), courses.end(), courseCode);
+        if (it != courses.end()) {
+            courses.erase(it);
+        }
+    }
+    else if (dropResult == 3) {
+        auto it = std::find(waitlistCourses.begin(), waitlistCourses.end(), courseCode);
+        if (it != waitlistCourses.end()) {
+            waitlistCourses.erase(it);
+        }
+
+    }
+
+}
+
+// display and text helpers
 void Student::displayInfo(const CourseManagement& courseMan) const {
     std::cout << "..................................\n";
     std::cout << "Name: " << fullName << std::endl;
@@ -62,9 +92,8 @@ void Student::displayInfo(const CourseManagement& courseMan) const {
     std::cout << "Waitlisted courses: ";
     displayWaitlist(courseMan);
     std::cout << "\n..................................\n";
-    
-}
 
+}
 
 void Student::displayCourses(const CourseManagement& courseMan) const {
 
@@ -114,38 +143,3 @@ std::string Student::yearToString(StudentYear yr) const {
     default:        return "Unknown";
     }
 }
-
-
-void Student::addCourse(int courseCode) {
-
-	courses.push_back((courseCode));
-    
-}
-
-void Student::waitlistCourse(int courseCode) {
-
-    waitlistCourses.push_back(courseCode);
-
-}
-
-void Student::dropCourse(int courseCode, int dropResult) {
-
-    if (dropResult == 2) {
-        std::string courseStr = std::to_string(courseCode);
-        auto it = std::find(courses.begin(), courses.end(), courseCode);
-        if (it != courses.end()) {
-            courses.erase(it);
-        }
-    }
-    else if (dropResult == 3) {
-        auto it = std::find(waitlistCourses.begin(), waitlistCourses.end(), courseCode);
-        if (it != waitlistCourses.end()) {
-            waitlistCourses.erase(it);
-        }
-
-    }
-
-	
-
-}
-

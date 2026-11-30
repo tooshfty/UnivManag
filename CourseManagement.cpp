@@ -7,15 +7,12 @@
 #include <limits>
 #include <filesystem>
 
-
 CourseManagement::CourseManagement(int ID, std::string courseManName, std::string password) : courseManID(ID), courseManName(courseManName), courseManPassword(password) {
 	// Constructor implementation (if needed)
 }
 
-
-
+// course records
 void CourseManagement::addCourse(const std::string& courseTitle, const std::string& instructor, int maxStudents, int waitListCap) {
-
 
 	Course newCourse(courseIDCounter, courseTitle, instructor, maxStudents, waitListCap);
 	courseMap.emplace(courseIDCounter, newCourse);
@@ -24,70 +21,40 @@ void CourseManagement::addCourse(const std::string& courseTitle, const std::stri
 
 }
 
-
-
-void CourseManagement::enrollStudent(StudentManagement& stuManager, int studentID, int courseCode) {
-
-	Student* student = stuManager.findStudent(studentID);
-	auto course = courseMap.find(courseCode);
-
-	if (student == nullptr || course == courseMap.end()) {
-		std::cout << "Student or course not found.\n";
+void CourseManagement::updateCourse(int courseID, const std::string& title,
+	const std::string& instructor) {
+	auto course = courseMap.find(courseID);
+	if (course == courseMap.end()) {
+		std::cout << "Course not found.\n";
 		return;
 	}
 
-	const int result = course->second.enrollStudent(studentID);
-
-	if (result == 1) {
-		student->addCourse(courseCode);
-		logEnrollment(studentID, courseCode, "Enrolled");
-	}
-	else if (result == 2) {
-		student->waitlistCourse(courseCode);
-		logEnrollment(studentID, courseCode, "Waitlisted");
-	}
-
+	course->second.courseTitle = title;
+	course->second.instructorName = instructor;
+	std::cout << "Course updated.\n";
 }
 
-void CourseManagement::dropStudent(StudentManagement& stuManager, int studentID, int courseCode) {
-
-	Student* student = stuManager.findStudent(studentID);
-	auto course = courseMap.find(courseCode);
-
-	if (student == nullptr || course == courseMap.end()) {
-		std::cout << "Student or course not found.\n";
+void CourseManagement::removeCourse(int courseID) {
+	auto course = courseMap.find(courseID);
+	if (course == courseMap.end()) {
+		std::cout << "Course not found.\n";
 		return;
 	}
-	
-	Course& record = course->second;
-	int result = record.dropStudent(studentID);
-	if (result == 1) return;
 
-	student->dropCourse(courseCode, result);
-	logEnrollment(studentID, courseCode, result == 2 ? "Dropped" : "Left waitlist");
-
-	if (result == 2 && !record.waitList.empty()) {
-		int nextID = record.waitList.front();
-		record.waitList.pop();
-
-		Student* next = stuManager.findStudent(nextID);
-		if (next != nullptr) {
-			record.stuRoster.insert(nextID);
-			next->dropCourse(courseCode, 3);
-			next->addCourse(courseCode);
-			logEnrollment(nextID, courseCode, "Promoted from waitlist");
-			std::cout << "Student " << nextID << " promoted from waitlist.\n";
-		}
+	if (!course->second.stuRoster.empty() || !course->second.waitList.empty()) {
+		std::cout << "Drop enrolled and waitlisted students before removing the course.\n";
+		return;
 	}
+
+	courseMap.erase(course);
+	std::cout << "Course removed.\n";
 }
 
-
+// lookup and display
 int CourseManagement::getCourseIDCounter() const {
 
-	
 	return courseIDCounter;
 }
-
 
 const std::map<int, Course>& CourseManagement::getCourseMap() const {
 
@@ -120,7 +87,6 @@ void CourseManagement::getCourse(int courseID, const StudentManagement& students
 
 }
 
-
 void CourseManagement::displayCourses(const std::map<int, Course>& courseMap) const {
 
 	std::cout << "..................................\n";
@@ -128,7 +94,6 @@ void CourseManagement::displayCourses(const std::map<int, Course>& courseMap) co
 	std::cout << ((courseMap.empty()) ?
 		"......No courses to display......\n..................................\n" :
 		".......Displaying Courses........\n");
-
 
 	for (const auto& [id, Course] : courseMap) {
 		Course.displayCourseInfo();
@@ -138,48 +103,63 @@ void CourseManagement::displayCourses(const std::map<int, Course>& courseMap) co
 	std::cout << "..................................\n";
 }
 
-void CourseManagement::removeCourse(int courseID) {
-	auto course = courseMap.find(courseID);
-	if (course == courseMap.end()) {
-		std::cout << "Course not found.\n";
+// enrollment operations
+void CourseManagement::enrollStudent(StudentManagement& stuManager, int studentID, int courseCode) {
+
+	Student* student = stuManager.findStudent(studentID);
+	auto course = courseMap.find(courseCode);
+
+	if (student == nullptr || course == courseMap.end()) {
+		std::cout << "Student or course not found.\n";
 		return;
 	}
 
-	if (!course->second.stuRoster.empty() || !course->second.waitList.empty()) {
-		std::cout << "Drop enrolled and waitlisted students before removing the course.\n";
+	const int result = course->second.enrollStudent(studentID);
+
+	if (result == 1) {
+		student->addCourse(courseCode);
+		logEnrollment(studentID, courseCode, "Enrolled");
+	}
+	else if (result == 2) {
+		student->waitlistCourse(courseCode);
+		logEnrollment(studentID, courseCode, "Waitlisted");
+	}
+
+}
+
+void CourseManagement::dropStudent(StudentManagement& stuManager, int studentID, int courseCode) {
+
+	Student* student = stuManager.findStudent(studentID);
+	auto course = courseMap.find(courseCode);
+
+	if (student == nullptr || course == courseMap.end()) {
+		std::cout << "Student or course not found.\n";
 		return;
 	}
 
-	courseMap.erase(course);
-	std::cout << "Course removed.\n";
-}
+	Course& record = course->second;
+	int result = record.dropStudent(studentID);
+	if (result == 1) return;
 
-void CourseManagement::updateCourse(int courseID, const std::string& title,
-	const std::string& instructor) {
-	auto course = courseMap.find(courseID);
-	if (course == courseMap.end()) {
-		std::cout << "Course not found.\n";
-		return;
-	}
+	student->dropCourse(courseCode, result);
+	logEnrollment(studentID, courseCode, result == 2 ? "Dropped" : "Left waitlist");
 
-	course->second.courseTitle = title;
-	course->second.instructorName = instructor;
-	std::cout << "Course updated.\n";
-}
+	if (result == 2 && !record.waitList.empty()) {
+		int nextID = record.waitList.front();
+		record.waitList.pop();
 
-// ********Record student enrollment activity
-void CourseManagement::logEnrollment(int studentID, int courseCode,
-	const std::string& action) {
-	activityLog.push_back("Student " + std::to_string(studentID) +
-		" | Course " + std::to_string(courseCode) +
-		" | " + action);
-
-	std::ofstream file("enrollment_log.txt", std::ios::app);
-	if (!(file << activityLog.back() << '\n')) {
-		std::cout << "Unable to write the enrollment log.\n";
+		Student* next = stuManager.findStudent(nextID);
+		if (next != nullptr) {
+			record.stuRoster.insert(nextID);
+			next->dropCourse(courseCode, 3);
+			next->addCourse(courseCode);
+			logEnrollment(nextID, courseCode, "Promoted from waitlist");
+			std::cout << "Student " << nextID << " promoted from waitlist.\n";
+		}
 	}
 }
 
+// csv files
 void CourseManagement::loadCoursesFromFile(const std::string& filename) {
 	std::ifstream file(filename);
 	if (!file) {
@@ -230,8 +210,6 @@ void CourseManagement::loadCoursesFromFile(const std::string& filename) {
 	std::cout << loaded << " courses loaded successfully.\n";
 }
 
-
-
 void CourseManagement::saveCoursesToFile(const std::string& filename) const {
 	for (const auto& [code, course] : courseMap) {
 		if (course.courseTitle.find(',') != std::string::npos ||
@@ -266,4 +244,17 @@ void CourseManagement::saveCoursesToFile(const std::string& filename) const {
 	}
 
 	std::cout << "Courses saved to " << filename << '\n';
+}
+
+// logging helper
+void CourseManagement::logEnrollment(int studentID, int courseCode,
+	const std::string& action) {
+	activityLog.push_back("Student " + std::to_string(studentID) +
+		" | Course " + std::to_string(courseCode) +
+		" | " + action);
+
+	std::ofstream file("enrollment_log.txt", std::ios::app);
+	if (!(file << activityLog.back() << '\n')) {
+		std::cout << "Unable to write the enrollment log.\n";
+	}
 }

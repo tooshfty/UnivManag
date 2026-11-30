@@ -6,18 +6,16 @@
 #include <string>
 #include <filesystem>
 
-
 Interface::Interface() {
 	// Constructor implementation (if needed)
-	
-}	
 
+}
 
+// main menu
 void Interface::runMenu() {
 
-
-	// initialize admin 
-	// i wasnt able to get it to work so i named it jesus and now it works 
+	// initialize admin
+	// i wasnt able to get it to work so i named it jesus and now it works
 	StudentManagement jesus(1,"Jesus","Password");
 	CourseManagement jezuz(1, "Jezuz", "Password");
 	const std::string savedStudents = "students_saved.csv";
@@ -31,11 +29,10 @@ void Interface::runMenu() {
 
 	bool run = true;
 
-	//greeting 
+	//greeting
 	std::cout << "Welcome.\n";
 	displayHints();
 	int inputCounter = 0;
-
 
 	//currently spazzing out if i enter a string for options
 	//also not currently handling space separated strings
@@ -57,7 +54,7 @@ void Interface::runMenu() {
 		}
 
 		switch (input) {
-		
+
 		case 1:
 			buildStudent(jesus);
 			break;
@@ -127,7 +124,6 @@ void Interface::runMenu() {
 		}
 		++inputCounter;
 
-
 		//dynamic hint
 
 		if (inputCounter == 6) {
@@ -135,10 +131,7 @@ void Interface::runMenu() {
 			inputCounter = 0;
 		}
 
-
-
 	}
-
 
 }
 
@@ -164,19 +157,141 @@ void Interface::displayHints() const {
 	std::cout << "(Enter '0' to quit)\n";
 }
 
+// student and course commands
+void Interface::buildStudent(StudentManagement& stuMan) {
 
+	std::cout << "Please enter the full-name of student to add: ";
+	std::string name;
+	if (!std::getline(std::cin, name)) {
 
+	}
+	if (name.find_first_not_of(" \t\r") == std::string::npos) {
+		std::cout << "Please enter a name.\n";
+		return;
+	}
+
+	stuMan.addStudent(name, Student::StudentYear::Junior);
+
+}
+
+void Interface::findStudent(StudentManagement& stuMan, CourseManagement& courseMan) {
+
+	std::cout << "Enter the student ID: ";
+	std::string idLine;
+	if (!std::getline(std::cin, idLine)) {
+
+	}
+
+	std::istringstream idInput(idLine);
+	int desiredID;
+	char extra;
+	if (!(idInput >> desiredID) || (idInput >> extra) || desiredID <= 0) {
+		std::cout << "Please enter a valid student ID.\n";
+		return;
+	}
+
+	stuMan.getStudent(desiredID, courseMan);
+}
+
+void Interface::buildCourse(CourseManagement& courseMan) {
+	std::string courseTitle = promptText("Enter the course title: ");
+	if (courseTitle.empty()) return;
+
+	std::string instructor = promptText("Enter the instructor's full name: ");
+	if (instructor.empty()) return;
+
+	int rosterSize = promptNum("Enter the course capacity: ");
+	if (rosterSize == -1) return;
+
+	int waitlistCap = promptNum("Enter the waitlist capacity: ", 0);
+	if (waitlistCap == -1) return;
+
+	courseMan.addCourse(courseTitle, instructor, rosterSize, waitlistCap);
+}
+
+void Interface::findCourse(CourseManagement& courseMan,
+	const StudentManagement& stuMan) {
+	int id = promptNum("Enter the course ID: ");
+	if (id != -1) courseMan.getCourse(id, stuMan);
+}
+
+void Interface::removeCourse(StudentManagement& stuMan, CourseManagement& courseMan) {
+
+	int courseID = promptNum("Enter the course ID: ");
+	if (courseID == -1) return;
+	courseMan.removeCourse(courseID);
+}
+
+// enrollment commands
+void Interface::registerStudent(StudentManagement& stuMan,CourseManagement& courseMan) {
+
+	int stuID = promptNum("Enter the student ID: ");
+	if (stuID == -1) return;
+
+	int courseID = promptNum("Enter the course ID: ");
+	if (courseID == -1) return;
+
+	courseMan.enrollStudent(stuMan, stuID, courseID);
+
+}
+
+void Interface::dropStudent(StudentManagement& stuMan, CourseManagement& courseMan) {
+
+	int stuID = promptNum("Enter the student ID: ");
+	if (stuID == -1) return;
+
+	int courseID = promptNum("Enter the course ID: ");
+	if (courseID == -1) return;
+
+	courseMan.dropStudent(stuMan, stuID, courseID);
+}
+
+// input helpers
+std::string Interface::promptText(const std::string& message) {
+	std::cout << message;
+
+	std::string text;
+	if (!std::getline(std::cin, text)) {
+		return {};
+	}
+
+	if (text.find_first_not_of(" \t\r") == std::string::npos) {
+		std::cout << "Please enter a value.\n";
+		return {};
+	}
+
+	return text;
+}
+
+int Interface::promptNum(const std::string& message, int minimum) {
+	std::cout << message;
+
+	std::string line;
+	if (!std::getline(std::cin, line)) {
+		return -1;
+	}
+
+	std::istringstream input(line);
+	int number;
+	char extra;
+	if (!(input >> number) || (input >> extra) || number < minimum) {
+		std::cout << "Enter a whole number of at least " << minimum << ".\n";
+		return -1;
+	}
+	return number;
+}
+
+// manager setup
 void Interface::addStudentManagement() {
-
 
 	std::cout << "Please enter your name: ";
 	std::string name;
 	if (!std::getline(std::cin, name)) {
-		
+
 	}
 	if (name.find_first_not_of(" \t\r") == std::string::npos) {
 		std::cout << "Please enter a name.\n";
-		
+
 	}
 	std::cout << "Please enter your password: ";
 	std::string pass;
@@ -196,139 +311,8 @@ void Interface::addStudentManagement() {
 	++stuManCounter;
 }
 
-
-void Interface::buildStudent(StudentManagement& stuMan) {
-
-	std::cout << "Please enter the full-name of student to add: ";
-	std::string name;
-	if (!std::getline(std::cin, name)) {
-		
-	}
-	if (name.find_first_not_of(" \t\r") == std::string::npos) {
-		std::cout << "Please enter a name.\n";
-		return;
-	}
-	
-	stuMan.addStudent(name, Student::StudentYear::Junior);
-
-}
-
-
-// most of the block is just handling input, follows the same logic just bulky
-void Interface::buildCourse(CourseManagement& courseMan) {
-	std::string courseTitle = promptText("Enter the course title: ");
-	if (courseTitle.empty()) return;
-
-	std::string instructor = promptText("Enter the instructor's full name: ");
-	if (instructor.empty()) return;
-
-	int rosterSize = promptNum("Enter the course capacity: ");
-	if (rosterSize == -1) return;
-
-	int waitlistCap = promptNum("Enter the waitlist capacity: ", 0);
-	if (waitlistCap == -1) return;
-
-	courseMan.addCourse(courseTitle, instructor, rosterSize, waitlistCap);
-}
-
-void Interface::findStudent(StudentManagement& stuMan, CourseManagement& courseMan) {
-
-	std::cout << "Enter the student ID: ";
-	std::string idLine;
-	if (!std::getline(std::cin, idLine)) {
-		
-	}
-
-	std::istringstream idInput(idLine);
-	int desiredID;
-	char extra;
-	if (!(idInput >> desiredID) || (idInput >> extra) || desiredID <= 0) {
-		std::cout << "Please enter a valid student ID.\n";
-		return;
-	}
-	
-	stuMan.getStudent(desiredID, courseMan);
-}
-
-void Interface::findCourse(CourseManagement& courseMan,
-	const StudentManagement& stuMan) {
-	int id = promptNum("Enter the course ID: ");
-	if (id != -1) courseMan.getCourse(id, stuMan);
-}
-
 void Interface::initialize(int stuManID) {
-
-
-
 
 	// Initialize student management and course management objects
 	// You can add any necessary initialization logic here
-}
-
-
-void Interface::registerStudent(StudentManagement& stuMan,CourseManagement& courseMan) {
-
-	int stuID = promptNum("Enter the student ID: ");
-	if (stuID == -1) return;
-
-	int courseID = promptNum("Enter the course ID: ");
-	if (courseID == -1) return;
-
-	courseMan.enrollStudent(stuMan, stuID, courseID);
-
-}
-
-void Interface::dropStudent(StudentManagement& stuMan, CourseManagement& courseMan) {
-	
-	int stuID = promptNum("Enter the student ID: ");
-	if (stuID == -1) return;
-
-	int courseID = promptNum("Enter the course ID: ");
-	if (courseID == -1) return;
-
-	courseMan.dropStudent(stuMan, stuID, courseID);
-}
-
-
-void Interface::removeCourse(StudentManagement& stuMan, CourseManagement& courseMan) {
-
-	int courseID = promptNum("Enter the course ID: ");
-	if (courseID == -1) return;
-	courseMan.removeCourse(courseID);
-}
-
-//helper method because we ended up writing the same prompts over and over
-std::string Interface::promptText(const std::string& message) {
-	std::cout << message;
-
-	std::string text;
-	if (!std::getline(std::cin, text)) {
-		return {};
-	}
-
-	if (text.find_first_not_of(" \t\r") == std::string::npos) {
-		std::cout << "Please enter a value.\n";
-		return {};
-	}
-
-	return text;
-}
-
-//helper method because we ended up writing the same prompts over and over
-int Interface::promptNum(const std::string& message, int minimum) {
-	std::cout << message;
-
-	std::string line;
-	if (!std::getline(std::cin, line)) {
-		return -1;
-	}
-
-	std::istringstream input(line);
-	int number;
-	char extra;
-	if (!(input >> number) || (input >> extra) || number < minimum) {
-		std::cout << "Enter a whole number of at least " << minimum << ".\n";
-		return -1;
-	}
-	return number;
 }

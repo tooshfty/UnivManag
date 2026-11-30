@@ -1,79 +1,57 @@
 #ifndef STUDENT_H
 #define STUDENT_H
+
 #include <vector>
 #include <algorithm>
 #include <list>
-#include <algorithm>
 #include <string>
 
+class CourseManagement;
 
-
-class CourseManagement;//courseMan always gets the job done
-
-// Student class definition
 class Student {
-
 public:
-    
+    // student year and academic standing
     enum StudentYear {
-        Freshman,   // 0
-        Sophomore, // 1
-        Junior,   // 2
-        Senior   // 3
+        Freshman,
+        Sophomore,
+        Junior,
+        Senior
     };
 
-
-    //Unneccesary for construction but useful for other operations
     enum class AcademicStanding {
-        HonorRoll,       // 0
-        Unrestricted,   // 1
-        Probation,     // 2
-        Suspended,    // 3
-        NotEvaluated // 4
+        HonorRoll,
+        Unrestricted,
+        Probation,
+        Suspended,
+        NotEvaluated
     };
 
-    //Student constructor
     Student(int idNum, const std::string& name, StudentYear StuYear);
 
-    //Student printing helper
-    void displayInfo(const CourseManagement& courseMan) const;
-
-    //Student printing helper
-    void displayCourses(const CourseManagement& courseMan) const;
-    void displayWaitlist(const CourseManagement& courseMan) const;
-    //gpa getter
-    double getGPA() const;
-
-    //academic standing getter/helper
-    AcademicStanding getAcademicStanding();
-
-
-    void addCourse(int courseCode);
-    void dropCourse(int courseCode, int dropResult);
-	void waitlistCourse(int courseCode);
- 
-
-
-    //Student status helperz
-    bool canReg(AcademicStanding);
-
-    std::string standingToString(AcademicStanding standing) const;
-
-    std::string yearToString(StudentYear yr) const;
-
-
+    // getters and setters
     const std::string& getName() const { return fullName; }
     void setName(const std::string& name) { fullName = name; }
     StudentYear getYear() const { return year; }
+    double getGPA() const;
+    AcademicStanding getAcademicStanding();
+    bool canReg(AcademicStanding);
 
+    // enrolled and waitlisted courses
     bool hasCourses() const {
         return !courses.empty() || !waitlistCourses.empty();
     }
+    void addCourse(int courseCode);
+    void waitlistCourse(int courseCode);
+    void dropCourse(int courseCode, int dropResult);
 
+    // display and text helpers
+    void displayInfo(const CourseManagement& courseMan) const;
+    void displayCourses(const CourseManagement& courseMan) const;
+    void displayWaitlist(const CourseManagement& courseMan) const;
+    std::string standingToString(AcademicStanding standing) const;
+    std::string yearToString(StudentYear yr) const;
 
-
-
-    //constants variables
+    // academic limits
     static constexpr int MAXTARDY = 15;
     static constexpr int MAXABSENT = 10;
     static constexpr double MINGPA = 1.5;
@@ -81,25 +59,19 @@ public:
     static constexpr int MINCOURSES = 3;
     static constexpr int MAXCOURSES = 5;
 
-
 private:
-
-    //essentials for construction
+    // student details and course lists
     std::string fullName;
     int studentID;
-	//list of courses student is enrolled in, list of courses student is waitlisted for
-    //might need int instead of string, but prolly need a helper for displaying course inf 
     std::list<int> courses;
     std::list<int> waitlistCourses;
     StudentYear year;
 
-
-    //additional variables/trackers
+    // academic tracking
     double gpa = -1.0;
     int numTardy = 0;
     int numAbsent = 0;
     AcademicStanding stuStanding;
-
 };
 
-#endif 
+#endif
