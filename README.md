@@ -5,14 +5,14 @@
 ## Project Description
 
 This project is a university management system developed in C++. 
-It is designed to help administrators manage student and course information using object-oriented programming.
+It is designed to help manage student and course information using object-oriented programming.
 
 ## Features
 
-- Display students.
-- Search for students by ID.
-- Manage student academic information.
-- Store course and instructor information.
+- Display students
+- Search for students by ID
+- Manage student academic information
+- Store course and instructor information
 
 ## Programming Language
 
