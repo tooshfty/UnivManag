@@ -42,7 +42,6 @@ void CourseManagement::enrollStudent(StudentManagement& stuManager, int studentI
 
 }
 
-
 void CourseManagement::dropStudent(StudentManagement& stuManager, int studentID, int courseCode) {
 
 	Student* student = stuManager.findStudent(studentID);
@@ -112,4 +111,22 @@ void CourseManagement::removeCourse(int courseID) {
 		courseMap.erase(courseID);
 		std::cout << "Course has been removed.";
 	}
+}
+
+// Record student enrollment activity
+void CourseManagement::logEnrollment(int studentID, int courseCode,
+	const std::string& action) {
+
+    std::ofstream logFile("enrollment_log.txt", std::ios::app);
+
+    if (!logFile.is_open()) {
+        std::cout << "Unable to open enrollment log.\n";
+        return;
+    }
+
+    logFile << "Student " << studentID
+            << " | Course " << courseCode
+            << " | " << action << std::endl;
+
+    logFile.close();
 }
