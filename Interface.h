@@ -31,7 +31,7 @@ public:
 	void removeCourse(StudentManagement& stuMan, CourseManagement& courseMan);
 	std::string promptText(const std::string& message);
 	int promptNum(const std::string& message, int minimum = 1);
-	void findCourse(CourseManagement& courseMan);
+	void findCourse(CourseManagement& courseMan, const StudentManagement& stuMan);
 
 
 private:

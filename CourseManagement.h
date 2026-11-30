@@ -7,7 +7,7 @@
 #include <list>
 #include <string>
 #include <map>
-
+#include <deque>
 
 class StudentManagement;
 
@@ -38,7 +38,13 @@ public:
 	void displayCourses(const std::map<int, Course>& courseMap) const;
 
 	void removeCourse(int courseID);
-	void getCourse(int courseID);
+	void getCourse(int courseID, const StudentManagement& students);
+	void updateCourse(int courseID, const std::string& title,
+		const std::string& instructor);
+
+	void saveCoursesToFile(const std::string& filename) const;
+
+
 private:
 
 	std::string courseManName;
@@ -52,6 +58,9 @@ private:
 // Record student enrollment activity
 	void logEnrollment(int studentID, int courseCode,
     const std::string& action);
+
+
+	std::deque<std::string> activityLog;
 
 };
 

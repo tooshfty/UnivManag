@@ -40,6 +40,11 @@ public:
 void loadStudentsFromFile(const std::string& filename);
 
 
+
+	void renameStudent(int id, const std::string& name);
+	void removeStudent(int id);
+	void saveStudentsToFile(const std::string& filename) const;
+
 private:
 
 	// map has key value pair, key is studentID, value is Student object 

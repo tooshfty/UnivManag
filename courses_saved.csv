@@ -1,0 +1,42 @@
+code,course title,instructor,capacity,waitlist capacity
+1001,Intro Computer Science,Prof. Adrian Bennett,30,10
+1002,Intro Philosophy,Prof. Isabel Romero,35,10
+1003,Ethnic Studies,Prof. Marcus Sullivan,40,5
+1004,Microeconomics,Prof. Nina Patel,25,10
+1005,Macroeconomics,Prof. Oliver Hayes,20,15
+1006,U.S. History,Prof. Clara Nguyen,30,10
+1007,World History,Prof. Victor Santos,35,5
+1008,Public Speaking,Prof. Leah Brooks,40,10
+1009,English,Prof. Julian Foster,25,15
+1010,Engineering,Prof. Amara Okafor,20,10
+2001,Chemistry I,Prof. Thomas Reed,30,10
+2002,Chemistry II,Prof. Elena Rossi,35,5
+2003,Chemistry III,Prof. Patrick Hughes,40,15
+2004,Physics I,Prof. Maya Shah,25,10
+2005,Physics II,Prof. Henry Walsh,20,10
+2006,Statistics ,Prof. Audrey Kim,30,5
+2007,Discrete Mathematics,Prof. Simon Grant,35,10
+2008,Linear Algebra,Prof. Natalie Cruz,40,15
+2009,Path to Calculus,Prof. Isaac Coleman,25,10
+2010,Calculus I,Prof. Chloe Bennett,20,10
+3001,Calculus II,Prof. Arthur Silva,30,5
+3002,Calculus III,Prof. Beatrice Costa,35,10
+3003,Trigonometry ,Prof. Leonard Price,40,15
+3004,Architecture,Prof. Naomi Chen,25,10
+3005,Nursing,Prof. Felix Ortiz,20,5
+3006,Art,Prof. Rebecca Stone,30,10
+3007,Child Development ,Prof. Gabriel Mendes,35,10
+3008,Economics,Prof. Diana Flores,40,15
+3009,Anthropology,Prof. Caleb Brooks,25,10
+3010,Environmental Science ,Prof. Vanessa Ruiz,20,5
+4001,Astronomy,Prof. Edward Quinn,30,0
+4002,Philosophy ,Prof. Lucy Hamilton,35,15
+4003,Data Structure,Prof. Oscar Reyes,40,2
+4004,Accounting,Prof. Grace Park,25,19
+4005,Graphic Design ,Prof. Samuel Woods,20,5
+4006,Journalism ,Prof. Julia Almeida,30,18
+4007,Public Health ,Prof. Adam Fisher,35,15
+4008,Nutrition ,Prof. Kevin Hart,40,3
+4009,Organic Chemistry,Prof. Rafael Lima,25,8
+4010,teater,proof,20,10
+4011,nooo,yeeees,1,1

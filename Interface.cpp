@@ -4,7 +4,7 @@
 #include <iostream>
 #include <sstream>
 #include <string>
-
+#include <filesystem>
 
 
 Interface::Interface() {
@@ -20,7 +20,15 @@ void Interface::runMenu() {
 	// i wasnt able to get it to work so i named it jesus and now it works 
 	StudentManagement jesus(1,"Jesus","Password");
 	CourseManagement jezuz(1, "Jezuz", "Password");
-	jesus.loadStudentsFromFile("students.csv");
+	const std::string savedStudents = "students_saved.csv";
+
+	jesus.loadStudentsFromFile(std::filesystem::exists(savedStudents)
+		? savedStudents : "students.csv");
+
+	const std::string savedCourses = "courses_saved.csv";
+	jezuz.loadCoursesFromFile(std::filesystem::exists(savedCourses)
+		? savedCourses : "courses.csv");
+
 	bool run = true;
 
 	//greeting 
@@ -72,19 +80,49 @@ void Interface::runMenu() {
 			jezuz.displayCourses(jezuz.getCourseMap());
 			break;
 		case 8:
-			findCourse(jezuz);
+			findCourse(jezuz,jesus);
 			break;
-		case 9:
-			addStudentManagement();
+		case 9: {
+			int id = promptNum("Enter the student ID to remove: ");
+			if (id != -1) jesus.removeStudent(id);
 			break;
+		}
 		case 10:
-			
 			displayHints();
 			break;
-		case -3:
-			run = false;
-			std::cout << "Exiting.";
+		case 11: {
+			int id = promptNum("Enter the student ID to rename: ");
+			if (id == -1) break;
+
+			std::string name = promptText("Enter the new name: ");
+			if (!name.empty()) jesus.renameStudent(id, name);
 			break;
+		}
+		case 12: {
+			int id = promptNum("Enter the course ID to edit: ");
+			if (id == -1) break;
+
+			std::string title = promptText("Enter the course title: ");
+			if (title.empty()) break;
+
+			std::string instructor = promptText("Enter the instructor's name: ");
+			if (!instructor.empty()) jezuz.updateCourse(id, title, instructor);
+			break;
+		}
+		case 13:
+			removeCourse(jesus, jezuz);
+			break;
+		case 14:
+			jesus.saveStudentsToFile(savedStudents);
+			break;
+		case 15:
+			jezuz.saveCoursesToFile(savedCourses);
+			break;
+		case 0:
+			std::cout << "Exiting.\n";
+			return;
+		default:
+			std::cout << "Unknown menu option.\n";
 
 		}
 		++inputCounter;
@@ -116,11 +154,14 @@ void Interface::displayHints() const {
 	std::cout << "(Enter '6' to create a course)\n";
 	std::cout << "(Enter '7' to display courses)\n";
 	std::cout << "(Enter '8' to find course by ID)\n";
-	std::cout << "(Enter '9' to add student manager)\n";
-	std::cout << "(Enter '10' for hints)\n";
+	std::cout << "(Enter '9' to Remove student)\n";
+	std::cout << "(Enter '10' to display hints)\n";
+	std::cout << "(Enter '11' to rename student)\n";
+	std::cout << "(Enter '12' to edit course by ID)\n";
+	std::cout << "(Enter '13' to remove course)\n";
+	std::cout << "(Enter '14' to save student lists)\n";
+	std::cout << "(Enter '15' to save course lists)\n";
 	std::cout << "(Enter '0' to quit)\n";
-
-
 }
 
 
@@ -209,23 +250,10 @@ void Interface::findStudent(StudentManagement& stuMan, CourseManagement& courseM
 	stuMan.getStudent(desiredID, courseMan);
 }
 
-void Interface::findCourse(CourseManagement& courseMan) {
-
-	std::cout << "Enter the student ID: ";
-	std::string idLine;
-	if (!std::getline(std::cin, idLine)) {
-
-	}
-
-	std::istringstream idInput(idLine);
-	int desiredID;
-	char extra;
-	if (!(idInput >> desiredID) || (idInput >> extra) || desiredID <= 0) {
-		std::cout << "Please enter a valid student ID.\n";
-		return;
-	}
-
-	courseMan.getCourse(desiredID);
+void Interface::findCourse(CourseManagement& courseMan,
+	const StudentManagement& stuMan) {
+	int id = promptNum("Enter the course ID: ");
+	if (id != -1) courseMan.getCourse(id, stuMan);
 }
 
 void Interface::initialize(int stuManID) {

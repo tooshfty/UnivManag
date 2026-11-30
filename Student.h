@@ -62,7 +62,13 @@ public:
     std::string yearToString(StudentYear yr) const;
 
 
+    const std::string& getName() const { return fullName; }
+    void setName(const std::string& name) { fullName = name; }
+    StudentYear getYear() const { return year; }
 
+    bool hasCourses() const {
+        return !courses.empty() || !waitlistCourses.empty();
+    }
 
 
 

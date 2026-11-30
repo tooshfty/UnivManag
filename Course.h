@@ -8,6 +8,8 @@
 #include <string>
 #include <set>
 #include <iostream>
+#include <queue>
+
 class Course {
 
 
@@ -23,7 +25,7 @@ public:
 	std::string instructorName;
 
 	std::set<int> stuRoster;
-	std::set<int> waitList;
+	std::queue<int> waitList;
 
 	Course(int code, const std::string& title, const std::string& instructor, int cap,int waitListCap);
 

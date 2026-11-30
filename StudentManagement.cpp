@@ -8,6 +8,7 @@
 #include <fstream>
 #include <sstream>
 #include <stdexcept>
+#include <filesystem>
 
 
 // need to start workin on setup being input driven so objects are a bit more dynamic
@@ -168,4 +169,66 @@ Student* StudentManagement::findStudent(int stuID) {
 		return &(it->second);
 	}
 	return nullptr;
+}
+
+
+void StudentManagement::renameStudent(int id, const std::string& name) {
+    Student* student = findStudent(id);
+    if (student == nullptr) {
+        std::cout << "Student not found.\n";
+        return;
+    }
+
+    student->setName(name);
+    std::cout << "Student updated.\n";
+}
+
+void StudentManagement::removeStudent(int id) {
+    auto student = studentMap.find(id);
+    if (student == studentMap.end()) {
+        std::cout << "Student not found.\n";
+        return;
+    }
+
+    if (student->second.hasCourses()) {
+        std::cout << "Drop the student's courses and waitlist entries first.\n";
+        return;
+    }
+
+    studentMap.erase(student);
+    std::cout << "Student removed.\n";
+}
+
+
+void StudentManagement::saveStudentsToFile(const std::string& filename) const {
+    for (const auto& [id, student] : studentMap) {
+        if (student.getName().find(',') != std::string::npos) {
+            std::cout << "Rename student " << id << " without commas before saving.\n";
+            return;
+        }
+    }
+
+    std::string tempName = filename + ".tmp";
+    std::ofstream file(tempName);
+    file << "id,name,year\n";
+
+    for (const auto& [id, student] : studentMap) {
+        file << id << ',' << student.getName() << ','
+            << student.yearToString(student.getYear()) << '\n';
+    }
+
+    file.close();
+    if (!file) {
+        std::cout << "Unable to write the student CSV.\n";
+        return;
+    }
+
+    std::error_code error;
+    std::filesystem::rename(tempName, filename, error);
+    if (error) {
+        std::cout << "Unable to replace the student CSV: " << error.message() << '\n';
+        return;
+    }
+
+    std::cout << "Students saved to " << filename << '\n';
 }

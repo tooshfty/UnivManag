@@ -1,0 +1,8 @@
+Student 30003 | Course 1001 | Enrolled
+Student 30003 | Course 1001 | Dropped
+Student 30003 | Course 4011 | Enrolled
+Student 30004 | Course 4011 | Waitlisted
+Student 30003 | Course 4011 | Enrolled
+Student 20002 | Course 4011 | Waitlisted
+Student 30003 | Course 4011 | Dropped
+Student 20002 | Course 4011 | Promoted from waitlist

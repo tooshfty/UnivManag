@@ -1,12 +1,12 @@
 #include "Course.h"
-
+#include <iterator>
 
 
 // good enough for now, can add extra features for handling students academic standing etc.
 Course::Course(int code, const std::string& title, const std::string& instructor, int cap, int waitListCap)
 	: courseCode(code), courseTitle(title), instructorName(instructor), capacity(cap), waitListCap(waitListCap) {
 	stuRoster = std::set<int>();
-	waitList = std::set<int>();
+	
 
 
 }
@@ -27,45 +27,60 @@ void Course::displayCourseInfo() const {
 //int return over bool because 3 options means we can look for specific values to indicate the status.
 //can implement checking for academic standing later
 int Course::enrollStudent(int studentID) {
+    if (stuRoster.contains(studentID)) {
+        std::cout << "Student is already enrolled.\n";
+        return 3;
+    }
 
-	if (waitList.contains(studentID)) {
-		std::cout << "Student is already on the waitlist.\n";
-		return 3;
-	}
+    auto pending = waitList;
+    while (!pending.empty()) {
+        if (pending.front() == studentID) {
+            std::cout << "Student is already on the waitlist.\n";
+            return 3;
+        }
+        pending.pop();
+    }
 
+    if (std::ssize(stuRoster) < capacity) {
+        stuRoster.insert(studentID);
+        std::cout << "Student enrolled.\n";
+        return 1;
+    }
+    if (std::ssize(waitList) < waitListCap) {
+        waitList.push(studentID);
+        std::cout << "Student added to the waitlist.\n";
+        return 2;
+    }
 
-
-
-	if(!stuRoster.contains(studentID)&& stuRoster.size() < capacity) {
-		stuRoster.insert(studentID);
-		std::cout << "Student has been enrolled in the course.\n";
-		return 1;
-	}
-	else if (!stuRoster.contains(studentID) && stuRoster.size() == capacity && waitList.size() < waitListCap) {
-		waitList.insert(studentID);
-		std::cout << "Student has been added to the wait list.\n";
-		return 2;
-	}
-	else {
-		std::cout << "Student is already enrolled or wait list is full.\n";
-		return 3;
-	}
+    std::cout << "The waitlist is full.\n";
+    return 3;
 }
 
-
 int Course::dropStudent(int studentID) {
-	if (stuRoster.erase(studentID) != 0) {
-		std::cout << "Student has been dropped from roster.\n";
-		return 2;
-	}
+    if (stuRoster.erase(studentID) != 0) {
+        std::cout << "Student dropped from roster.\n";
+        return 2;
+    }
 
-	if (waitList.erase(studentID) != 0) {
-		std::cout << "Student has been dropped from waitlist.\n";
-		return 3;
-	}
+    bool removed = false;
+    for (auto remaining = waitList.size(); remaining > 0; --remaining) {
+        int id = waitList.front();
+        waitList.pop();
+        if (id == studentID) {
+            removed = true;
+        }
+        else {
+            waitList.push(id);
+        }
+    }
 
-	std::cout << "Student not found on the roster or waitlist.\n";
-	return 1;
+    if (removed) {
+        std::cout << "Student dropped from waitlist.\n";
+        return 3;
+    }
+
+    std::cout << "Student is on neither list.\n";
+    return 1;
 }
 
 
