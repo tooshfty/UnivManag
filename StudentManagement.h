@@ -17,7 +17,7 @@ public:
 	
 	Student::StudentYear StuYear;
 
-    StudentManagement(int ID,std::string stuManName);
+    StudentManagement(int ID,std::string stuManName,std::string password);
 
 	void addStudent(const std::string& name, Student::StudentYear StuYear);
 
@@ -44,6 +44,8 @@ private:
 	std::string stuManName;
 
 	int stuManID;
+
+	std::string stuManPassword;
 
 
 };

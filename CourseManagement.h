@@ -16,13 +16,22 @@ public:
 
 	
 
-	std::map<std::string, Course> courseMap;
+	std::map<int, Course> courseMap;
 
 
-	CourseManagement();
+	CourseManagement(int ID, std::string courseManName, std::string password);
+
+	void addCourse(int courseCode, const std::string& courseTitle, const std::string& instructor,  int maxStudents, int waitListCap);
+
 
 
 private:
+
+	std::string courseManName;
+
+	int courseManID;
+
+	std::string courseManPassword;
 
 
 

@@ -10,13 +10,13 @@
 
 // need to start workin on setup being input driven so objects are a bit more dynamic
 //ID will need a little more work, i want to make sure it is unique and not easily duplicated
-StudentManagement::StudentManagement(int ID, std::string stuManName) : stuManID(ID), stuManName(stuManName) {
+StudentManagement::StudentManagement(int ID, std::string stuManName, std::string password) : stuManID(ID), stuManName(stuManName), stuManPassword(password) {
 	
 
 }
 
 void StudentManagement::addStudent(const std::string& name, Student::StudentYear StuYear) {
-
+	
 	//temp student to add to map, student id will equal counter so it should be difficult to duplicate
 	//might need to create the student somewhere else, this is fine for now i guess.
 	Student tempStu(counter, name,StuYear);
@@ -24,6 +24,8 @@ void StudentManagement::addStudent(const std::string& name, Student::StudentYear
 
 	//increment counter so next student automatically has legal iD value
 	++counter;
+	
+
 }
 
 int StudentManagement::getCounter() {
@@ -35,6 +37,7 @@ const std::map<int, Student>& StudentManagement::getStudentMap() const {
 }
 
 void StudentManagement::displayStudents(const std::map<int, Student>& stuMap) {
+
 	std::cout << "..................................\n";
 	// ternary more elegant for basic if else
 	std::cout << ((stuMap.empty()) ? 

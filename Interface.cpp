@@ -9,6 +9,7 @@
 
 Interface::Interface() {
 	// Constructor implementation (if needed)
+	
 }	
 
 
@@ -17,7 +18,7 @@ void Interface::runMenu() {
 
 	// initialize admin 
 	// i wasnt able to get it to work so i named it jesus and now it works 
-	StudentManagement jesus(1,"Jesus");
+	StudentManagement jesus(1,"Jesus","Password");
 	bool run = true;
 
 	//greeting 
@@ -50,16 +51,7 @@ void Interface::runMenu() {
 			std::cout << "Exiting.";
 		}
 		else if (input == 1) {
-			std::cout << "Please enter the full-name of student to add: ";
-			std::string name;
-			if (!std::getline(std::cin, name)) {
-				break;
-			}
-			if (name.find_first_not_of(" \t\r") == std::string::npos) {
-				std::cout << "Please enter a name.\n";
-				continue;
-			}
-			jesus.addStudent(name, Student::StudentYear::Junior);
+			buildStudent(jesus);
 		}
 		else if (input == 2) {
 			//i COULD simplify but id rather setup so admins only responsible
@@ -71,21 +63,9 @@ void Interface::runMenu() {
 			displayHints();
 		}
 		else if (input == 4) {
-			std::cout << "Enter the student ID: ";
-			std::string idLine;
-			if (!std::getline(std::cin, idLine)) {
-				break;
-			}
 
-			std::istringstream idInput(idLine);
-			int desiredID;
-			char extra;
-			if (!(idInput >> desiredID) || (idInput >> extra) || desiredID <= 0) {
-				std::cout << "Please enter a valid student ID.\n";
-				continue;
-			}
+			findStudent(jesus);
 
-			jesus.getStudent(desiredID);
 		}
 		else
 		{
@@ -134,8 +114,21 @@ void Interface::addStudentManagement() {
 		std::cout << "Please enter a name.\n";
 		
 	}
-	StudentManagement newStuMan(stuManCounter, name);
+	std::cout << "Please enter your password: ";
+	std::string pass;
+	if (!std::getline(std::cin, pass)) {
+
+	}
+	if (pass.find_first_not_of(" \t\r") == std::string::npos) {
+		std::cout << "Please enter a password.\n";
+
+	}
+	StudentManagement newStuMan(stuManCounter, name, pass);
+	CourseManagement newCourseMan(stuManCounter, name, pass);
 	stuManMap.emplace(stuManCounter, newStuMan);
+	courseManMap.emplace(stuManCounter, newCourseMan);
+	std::cout << name << " has been added as a student manager.\n";
+
 	++stuManCounter;
 }
 
@@ -144,4 +137,50 @@ void Interface::addCourseManagement() {
 	
 	
 
+}
+
+
+void Interface::buildStudent( StudentManagement stuMan) {
+
+	std::cout << "Please enter the full-name of student to add: ";
+	std::string name;
+	if (!std::getline(std::cin, name)) {
+		
+	}
+	if (name.find_first_not_of(" \t\r") == std::string::npos) {
+		std::cout << "Please enter a name.\n";
+	
+	}
+	// what goin on
+	stuMan.addStudent(name, Student::StudentYear::Junior);
+
+
+}
+
+void Interface::findStudent(StudentManagement stuMan) {
+
+	std::cout << "Enter the student ID: ";
+	std::string idLine;
+	if (!std::getline(std::cin, idLine)) {
+		
+	}
+
+	std::istringstream idInput(idLine);
+	int desiredID;
+	char extra;
+	if (!(idInput >> desiredID) || (idInput >> extra) || desiredID <= 0) {
+		std::cout << "Please enter a valid student ID.\n";
+		
+	}
+	//what goin on
+	stuMan.getStudent(desiredID);
+}
+
+void Interface::initialize(int stuManID) {
+
+
+
+
+	// Initialize student management and course management objects
+	// You can add any necessary initialization logic here
 }

@@ -16,21 +16,24 @@ public:
 	int courseCode;
 
 	int capacity;
+	int waitListCap;
 
 	std::string courseTitle;
 	
 	std::string instructorName;
 
 	std::set<int> stuRoster;
+	std::set<int> waitList;
 
-
-	Course(int code, const std::string& title, const std::string& instructor, int cap);
+	Course(int code, const std::string& title, const std::string& instructor, int cap,int waitListCap);
 
 	void displayCourseInfo() const;
 
+	void enrollStudent(int studentID);
+
 private:
 
-
+	
 
 
 
