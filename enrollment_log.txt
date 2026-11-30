@@ -6,3 +6,17 @@ Student 30003 | Course 4011 | Enrolled
 Student 20002 | Course 4011 | Waitlisted
 Student 30003 | Course 4011 | Dropped
 Student 20002 | Course 4011 | Promoted from waitlist
+Student 40021 | Course 4012 | Enrolled
+Student 40021 | Course 4013 | Enrolled
+Student 40020 | Course 4013 | Enrolled
+Student 30003 | Course 4012 | Enrolled
+Student 30004 | Course 4012 | Enrolled
+Student 30005 | Course 4012 | Waitlisted
+Student 30009 | Course 4013 | Enrolled
+Student 30003 | Course 4013 | Waitlisted
+Student 30009 | Course 4013 | Dropped
+Student 30003 | Course 4013 | Promoted from waitlist
+Student 30003 | Course 4013 | Dropped
+Student 30005 | Course 4012 | Enrolled
+Student 30003 | Course 4012 | Waitlisted
+Student 30003 | Course 4001 | Enrolled

@@ -57,21 +57,30 @@ void Interface::runMenu() {
 		}
 
 		switch (input) {
-		
+			// student management
 		case 1:
 			buildStudent(jesus);
 			break;
-			// remove student
-		case 2: {
+		case 2:
+			findStudent(jesus, jezuz);
+			break;
+		case 3:
+			registerStudent(jesus, jezuz);
+			break;
+		case 4:
+			dropStudent(jesus, jezuz);
+			break;
+		case 5:
+			jesus.displayStudents(jesus.getStudentMap(), jezuz);
+			break;
+		case 6: {
 			int id = promptNum("Enter the student ID to remove: ");
 			if (id != -1) {
 				jesus.removeStudent(id);
 			}
 			break;
 		}
-
-			  // rename student
-		case 3: {
+		case 7: {
 			int id = promptNum("Enter the student ID to rename: ");
 			if (id == -1) break;
 
@@ -81,33 +90,18 @@ void Interface::runMenu() {
 			}
 			break;
 		}
-			// find student
-		case 4:
-			findStudent(jesus, jezuz);
-			break;
-			// register student
-		case 5:
-			registerStudent(jesus, jezuz);
-			break;
-			// drop student
-		case 6:
-			dropStudent(jesus, jezuz);
-			break;
-			// display students
-		case 7:
-			jesus.displayStudents(jesus.getStudentMap(), jezuz);
-			break;
-			// create new course
+
+			  // course management
 		case 8:
 			buildCourse(jezuz);
 			break;
-			// remove a course 
-		case 9: {
-			removeCourse(jesus, jezuz);
+		case 9:
+			jezuz.displayCourses(jezuz.getCourseMap());
 			break;
-		}
-			  // edit course info
-		case 10: {
+		case 10:
+			findCourse(jezuz, jesus);
+			break;
+		case 11: {
 			int id = promptNum("Enter the course ID to edit: ");
 			if (id == -1) break;
 
@@ -115,39 +109,31 @@ void Interface::runMenu() {
 			if (title.empty()) break;
 
 			std::string instructor = promptText("Enter the instructor's name: ");
-			if (!instructor.empty()) jezuz.updateCourse(id, title, instructor);
+			if (!instructor.empty()) {
+				jezuz.updateCourse(id, title, instructor);
+			}
 			break;
 		}
-			// find course by id
-		case 11: {
-			findCourse(jezuz, jesus);
+		case 12:
+			removeCourse(jesus, jezuz);
 			break;
-		}
-			   // display courses
-		case 12: {
-			jezuz.displayCourses(jezuz.getCourseMap());
-			break;
-		}
-			   // display hints
+
+			// hints, saving, and quit
 		case 13:
 			displayHints();
 			break;
-			// save students to file
 		case 14:
 			jesus.saveStudentsToFile(savedStudents);
 			break;
-			// save courses to file
 		case 15:
 			jezuz.saveCoursesToFile(savedCourses);
 			break;
-			// quit
 		case 0:
 			std::cout << "Exiting.\n";
 			return;
-			// default
 		default:
 			std::cout << "Unknown menu option.\n";
-
+			break;
 		}
 		++inputCounter;
 
