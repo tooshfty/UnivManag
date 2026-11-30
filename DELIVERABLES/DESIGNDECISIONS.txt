@@ -1,0 +1,46 @@
+University Management System Design Decisions
+Ryan Ferguson and Lorrany Evangelista S M
+
+Program structure
+We built the program around one admin menu. main() starts Interface, which loads
+the records and routes commands to StudentManagement and CourseManagement. Early
+on, we considered separate admins for each year, each with a copy of the relevant
+students. That would make it harder to keep edits and enrollments in sync. We kept
+one student registry and one course registry for the session. We also moved repeated
+input checks into promptText() and promptNum() so the menu mostly reads as a list of
+actions.
+
+
+How we store records
+A Student stores a name, a numeric ID, a year, and lists of course codes. A Course
+stores a numeric code, a title, an instructor, and capacities. We used strings for
+names and titles so they can include spaces, integers for IDs and seat counts, and an
+enum for the four student years. Each manager uses a std::map keyed by ID or course
+code. A map entry is a key-value pair, so we can look up a record directly and still
+keep the name editable. The loaders preserve existing IDs and advance the counters
+past the largest loaded IDs.
+
+Enrollment and waitlists
+We use a std::list for the course codes on each student record and a std::set for
+student IDs on the course roster. The set keeps roster IDs unique. Enrollment and
+drop run through CourseManagement, which updates both the course and the student
+record. When a full course has room on its waitlist, a std::queue keeps requests in
+arrival order. When a seat opens, the first waiting student can move onto the roster. A
+std::deque holds activity messages, and those messages are also appended to a text
+log.
+
+
+What we would improve
+The save commands preserve student records and course details in separate CSV
+files. Enrollment and waitlist membership reset at launch. To save them, we could
+store each student ID and course code once, along with waitlist order, then rebuild
+both views after loading. The add-student prompt currently assigns Junior by default.
+A year prompt would make that more useful. GPA and academic standing are present
+in the student class, and the current menu has no workflow for updating them.
+
+Misc
+Some features, variables, and other nice to have functionality was started but not completed. 
+The focus was kept on finishing what was required and implementing features that felt like
+they made sense. Some items like GPA, student year enum, and academic standing were created
+in hopes that we could have enrollment automatically check these things or update gpa but this
+could be added in new versions.
