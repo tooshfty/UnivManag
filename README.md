@@ -22,15 +22,15 @@ It is designed to help manage student and course information using object-orient
 
 The project contains the following files:
 
-- **Course.cpp / Course.h** - 
-- **CourseManagement.cpp / CourseManagement.h** - 
-- **Interface.cpp / Interface.h** - 
-- **Student.cpp / Student.h** - 
-- **StudentManagement.cpp / StudentManagement.h** - 
-- **UnivManag.slnx** - 
+- **Course.cpp / Course.h** - Defines the course class
+- **CourseManagement.cpp / CourseManagement.h** - Manages course records, and student enrollment
+- **Interface.cpp / Interface.h** - Handles the user input and menu options 
+- **Student.cpp / Student.h** - Stores student information
+- **StudentManagement.cpp / StudentManagement.h** - Manages student records, and loading student data from the csv file
+- **UnivManag.slnx** - Solution file
 - **UnivManag.vcxproj** - 
-- **courses.csv** - 
-- **students.csv** - 
+- **courses.csv** - Contains 40 courses, including course codes, course title, instructors name, capacities and waitlist capacities
+- **students.csv** - Contains 60 fictional students, including student IDs, full names and what academic years. 
 
 ## How to Run the Program
 
@@ -38,4 +38,10 @@ The project contains the following files:
 
 ## Project Goal
 
+The goal is to develop a fuctional system using C++. It helps to manage student records, courses, enrollment, and waitlish
+
 ## ROLES AND RESPONSIBILITIES
+
+Ryan:
+
+Lorrany:
