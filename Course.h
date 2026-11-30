@@ -2,7 +2,6 @@
 #define COURSE_H
 #include "Student.h"
 #include <vector>
-#include <algorithm>
 #include <list>
 #include <algorithm>
 #include <string>
