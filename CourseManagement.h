@@ -5,7 +5,6 @@
 #include <vector>
 #include <algorithm>
 #include <list>
-#include <algorithm>
 #include <string>
 #include <map>
 
@@ -14,13 +13,12 @@ class CourseManagement {
 
 public:
 
-	
-
 	std::map<std::string, Course> courseMap;
-
 
 	CourseManagement();
 
+// Load existing courses from a CSV file
+    void loadCoursesFromFile(const std::string& filename);
 
 private:
 
@@ -30,7 +28,7 @@ private:
 
 };
 
-
+#endif
 
 
 
