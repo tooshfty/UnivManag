@@ -45,3 +45,5 @@ The goal is to develop a fuctional system using C++. It helps to manage student 
 Ryan:
 
 Lorrany:
+
+Together: 
