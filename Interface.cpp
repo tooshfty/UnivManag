@@ -18,7 +18,16 @@ void Interface::runMenu() {
 	// initialize admin 
 	// i wasnt able to get it to work so i named it jesus and now it works 
 	StudentManagement jesus(1,"Jesus");
+
+	// Automatically load existing students
 	jesus.loadStudentsFromFile("students.csv");
+	
+	// Initialize course management
+	CourseManagement courseManager;
+
+	// Automatically load existing courses
+	courseManager.loadCoursesFromFile("courses.csv");
+	
 	bool run = true;
 
 	//greeting 
