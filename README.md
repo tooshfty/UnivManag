@@ -36,4 +36,6 @@ The project contains the following files:
 
 ## How to Use the Program
 
+## Project Goal
+
 ## ROLES AND RESPONSIBILITIES
